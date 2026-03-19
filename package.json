@@ -9,8 +9,6 @@
   "files": [
     "src/pantinal.js",
     "src/pantinal.d.ts",
-    "themes/",
-    "i18n/",
     "LICENSE",
     "README.md"
   ],
