@@ -1,0 +1,47 @@
+{
+  "name": "pantinal",
+  "version": "1.0.0",
+  "description": "Universal CSS Theme Editor with live mini-preview dropdown. Pick, customize, export.",
+  "main": "src/pantinal.js",
+  "module": "src/pantinal.js",
+  "browser": "src/pantinal.js",
+  "types": "src/pantinal.d.ts",
+  "files": [
+    "src/pantinal.js",
+    "src/pantinal.d.ts",
+    "themes/",
+    "i18n/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "python3 -m http.server 8090",
+    "test": "echo \"Open index.html in a browser to test\""
+  },
+  "keywords": [
+    "css",
+    "theme",
+    "editor",
+    "dark-mode",
+    "light-mode",
+    "color-scheme",
+    "custom-properties",
+    "css-variables",
+    "theme-switcher",
+    "theme-editor",
+    "design-system",
+    "live-preview",
+    "no-dependencies",
+    "vanilla-js"
+  ],
+  "author": "SANDY & RASSELBANDE",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stlas/pantinal.git"
+  },
+  "homepage": "https://github.com/stlas/pantinal#readme",
+  "bugs": {
+    "url": "https://github.com/stlas/pantinal/issues"
+  }
+}

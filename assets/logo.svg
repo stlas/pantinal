@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8a76e"/>
+      <stop offset="50%" stop-color="#d4915e"/>
+      <stop offset="100%" stop-color="#b87333"/>
+    </linearGradient>
+    <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7eac"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="darkbg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#14141e"/>
+      <stop offset="100%" stop-color="#08080f"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#darkbg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#1e1e2e" stroke-width="2"/>
+
+  <!-- Color palette bars - tighter to the P, acting as the P's "palette spine" -->
+  <g transform="translate(108, 120)">
+    <rect x="0" y="0" width="14" height="72" rx="7" fill="url(#copper)" filter="url(#glow)"/>
+    <rect x="0" y="84" width="14" height="52" rx="7" fill="url(#indigo)" opacity="0.9"/>
+    <rect x="0" y="148" width="14" height="52" rx="7" fill="url(#emerald)" opacity="0.9"/>
+    <rect x="0" y="212" width="14" height="52" rx="7" fill="url(#rose)" opacity="0.9"/>
+  </g>
+
+  <!-- The "P" - bold, copper, with glow -->
+  <g transform="translate(152, 96)">
+    <path d="M 36 0 L 36 300
+             M 36 0 L 155 0
+             Q 240 0 240 72
+             Q 240 144 155 144
+             L 36 144"
+          stroke="url(#copper)"
+          stroke-width="42"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+          filter="url(#glow)"/>
+  </g>
+
+  <!-- Bottom accent line with theme colors -->
+  <g transform="translate(108, 432)">
+    <rect x="0" y="0" width="80" height="4" rx="2" fill="url(#copper)"/>
+    <rect x="90" y="0" width="50" height="4" rx="2" fill="url(#indigo)" opacity="0.7"/>
+    <rect x="150" y="0" width="50" height="4" rx="2" fill="url(#emerald)" opacity="0.7"/>
+    <rect x="210" y="0" width="50" height="4" rx="2" fill="url(#rose)" opacity="0.7"/>
+  </g>
+</svg>

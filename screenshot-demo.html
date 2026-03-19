@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantinal -- Screenshot Demo (Dark / Light Split)</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* === SPLIT VIEW === */
+    .split {
+      flex: 1;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: all 0.3s;
+    }
+
+    .split.dark {
+      --bg: #08080f; --surface: #101018; --surface-2: #161622; --surface-3: #1e1e2e;
+      --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.14);
+      --text: #ececf4; --text-dim: rgba(255,255,255,0.62); --text-muted: rgba(255,255,255,0.38);
+      --accent: #d4915e; --accent-bright: #e8a86e; --accent-dim: rgba(212,145,94,0.14);
+      --accent-glow: rgba(212,145,94,0.25); --accent-text: #08080f;
+      --secondary: #818cf8; --secondary-dim: rgba(129,140,248,0.12);
+      --green: #22c55e; --yellow: #eab308; --red: #ef4444;
+      --shadow: rgba(0,0,0,0.4); --radius: 10px;
+      background: var(--bg); color: var(--text);
+    }
+
+    .split.light {
+      --bg: #f4f4f8; --surface: #ffffff; --surface-2: #ededf3; --surface-3: #e2e2ec;
+      --border: rgba(0,0,0,0.07); --border-hover: rgba(0,0,0,0.14);
+      --text: #1c1c2e; --text-dim: rgba(28,28,46,0.58); --text-muted: rgba(28,28,46,0.32);
+      --accent: #b87333; --accent-bright: #d4915e; --accent-dim: rgba(184,115,51,0.1);
+      --accent-glow: rgba(184,115,51,0.15); --accent-text: #ffffff;
+      --secondary: #4f46e5; --secondary-dim: rgba(79,70,229,0.08);
+      --green: #16a34a; --yellow: #ca8a04; --red: #dc2626;
+      --shadow: rgba(0,0,0,0.06); --radius: 10px;
+      background: var(--bg); color: var(--text);
+    }
+
+    /* === HEADER === */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* === SHUTTLE === */
+    .shuttle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .shuttle:hover { border-color: var(--border-hover); }
+
+    .shuttle-swatches {
+      display: flex;
+      gap: 3px;
+    }
+
+    .shuttle-swatches .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    .shuttle-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .shuttle-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .shuttle-chevron {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+    }
+
+    /* === THEME OPTIONS (Dropdown shown open) === */
+    .dropdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dropdown-group {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0.4rem 0.6rem 0.2rem;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .dropdown-item:hover { background: var(--surface-2); }
+    .dropdown-item.active { background: var(--accent-dim); }
+
+    .mini-preview {
+      width: 40px;
+      height: 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .mini-preview .mp-bg { position: absolute; inset: 0; }
+    .mini-preview .mp-surface { position: absolute; left: 3px; top: 3px; width: 18px; bottom: 3px; border-radius: 2px; }
+    .mini-preview .mp-accent { position: absolute; right: 3px; top: 5px; width: 12px; height: 3px; border-radius: 1px; }
+    .mini-preview .mp-text { position: absolute; right: 3px; top: 11px; width: 8px; height: 2px; border-radius: 1px; opacity: 0.5; }
+    .mini-preview .mp-text2 { position: absolute; right: 3px; top: 16px; width: 10px; height: 2px; border-radius: 1px; opacity: 0.3; }
+
+    .item-name { font-size: 0.8rem; font-weight: 600; }
+    .item-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+    .item-check {
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 0.9rem;
+      opacity: 0;
+    }
+
+    .dropdown-item.active .item-check { opacity: 1; }
+
+    /* === SAMPLE CARD === */
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sample-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .sample-card p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .sample-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .tag-accent { background: var(--accent-dim); color: var(--accent); }
+    .tag-secondary { background: var(--secondary-dim); color: var(--secondary); }
+    .tag-green { background: rgba(34,197,94,0.12); color: var(--green); }
+
+    .sample-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    /* === COLOR EDITOR ROW === */
+    .editor-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0;
+    }
+
+    .editor-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .editor-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .editor-hex {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .editor-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .editor-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* === EXPORT AREA === */
+    .export-area {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .export-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .export-btn {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-dim);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .export-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .export-code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      white-space: pre;
+      overflow: hidden;
+      max-height: 120px;
+    }
+
+    /* === DIVIDER LINE === */
+    .divider-line {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100vh;
+      background: linear-gradient(180deg,
+        transparent 0%,
+        rgba(212,145,94,0.6) 20%,
+        rgba(129,140,248,0.6) 50%,
+        rgba(52,211,153,0.6) 80%,
+        transparent 100%
+      );
+      z-index: 10;
+    }
+
+    /* === MODE LABELS === */
+    .mode-label {
+      position: absolute;
+      top: 12px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+    }
+
+    .split { position: relative; }
+
+    .split.dark .mode-label {
+      right: 12px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.3);
+    }
+
+    .split.light .mode-label {
+      left: 12px;
+      background: rgba(0,0,0,0.04);
+      color: rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DARK SIDE -->
+  <div class="split dark">
+    <span class="mode-label">Dark Copper</span>
+
+    <div class="header">
+      <span class="logo-text">Pantinal</span>
+      <span class="badge">v1.0.0</span>
+    </div>
+
+    <div class="shuttle">
+      <div class="shuttle-swatches">
+        <div class="dot" style="background:#08080f;border:1px solid rgba(255,255,255,0.1)"></div>
+        <div class="dot" style="background:#101018;border:1px solid rgba(255,255,255,0.1)"></div>
+        <div class="dot" style="background:#d4915e"></div>
+      </div>
+      <div>
+        <div class="shuttle-name">Dark Copper</div>
+        <div class="shuttle-desc">Warm copper on dark canvas</div>
+      </div>
+      <span class="shuttle-chevron">&#9662;</span>
+    </div>
+
+    <div class="dropdown">
+      <div class="dropdown-group">Dark</div>
+      <div class="dropdown-item active">
+        <div class="mini-preview">
+          <div class="mp-bg" style="background:#08080f"></div>
+          <div class="mp-surface" style="background:#101018"></div>
+          <div class="mp-accent" style="background:#d4915e"></div>
+          <div class="mp-text" style="background:#ececf4"></div>
+          <div class="mp-text2" style="background:#ececf4"></div>
+        </div>
+        <div>
+          <div class="item-name">Dark Copper</div>
+          <div class="item-desc">Warm copper tones</div>
+        </div>
+        <span class="item-check">&#10003;</span>
+      </div>
+      <div class="dropdown-item">
+        <div class="mini-preview">
+          <div class="mp-bg" style="background:#07070e"></div>
+          <div class="mp-surface" style="background:#0e0e1a"></div>
+          <div class="mp-accent" style="background:#818cf8"></div>
+          <div class="mp-text" style="background:#e8e8f8"></div>
+          <div class="mp-text2" style="background:#e8e8f8"></div>
+        </div>
+        <div>
+          <div class="item-name">Dark Indigo</div>
+          <div class="item-desc">Cool indigo glow</div>
+        </div>
+        <span class="item-check">&#10003;</span>
+      </div>
+      <div class="dropdown-item">
+        <div class="mini-preview">
+          <div class="mp-bg" style="background:#060e0a"></div>
+          <div class="mp-surface" style="background:#0c1610"></div>
+          <div class="mp-accent" style="background:#34d399"></div>
+          <div class="mp-text" style="background:#e6f4ec"></div>
+          <div class="mp-text2" style="background:#e6f4ec"></div>
+        </div>
+        <div>
+          <div class="item-name">Dark Emerald</div>
+          <div class="item-desc">Nature green</div>
+        </div>
+        <span class="item-check">&#10003;</span>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <h3>Sample Component</h3>
+      <p>This card adapts to any Pantinal theme. Colors, borders, shadows -- everything follows the CSS variables.</p>
+      <div class="sample-tags">
+        <span class="tag tag-accent">CSS</span>
+        <span class="tag tag-secondary">Themes</span>
+        <span class="tag tag-green">Zero Deps</span>
+      </div>
+      <div class="sample-actions">
+        <button class="btn btn-primary">Export CSS</button>
+        <button class="btn btn-secondary">Copy JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT SIDE -->
+  <div class="split light">
+    <span class="mode-label">Light Clean</span>
+
+    <div class="header">
+      <span class="logo-text">Pantinal</span>
+      <span class="badge">v1.0.0</span>
+    </div>
+
+    <div class="shuttle">
+      <div class="shuttle-swatches">
+        <div class="dot" style="background:#f4f4f8;border:1px solid rgba(0,0,0,0.08)"></div>
+        <div class="dot" style="background:#ffffff;border:1px solid rgba(0,0,0,0.08)"></div>
+        <div class="dot" style="background:#b87333"></div>
+      </div>
+      <div>
+        <div class="shuttle-name">Light Clean</div>
+        <div class="shuttle-desc">Classic white with copper</div>
+      </div>
+      <span class="shuttle-chevron">&#9662;</span>
+    </div>
+
+    <div class="editor-section">
+      <div class="editor-title">Customize</div>
+      <div class="editor-row">
+        <div class="editor-swatch" style="background:#f4f4f8"></div>
+        <span class="editor-label">Background</span>
+        <span class="editor-hex">#f4f4f8</span>
+      </div>
+      <div class="editor-row">
+        <div class="editor-swatch" style="background:#ffffff"></div>
+        <span class="editor-label">Surface</span>
+        <span class="editor-hex">#ffffff</span>
+      </div>
+      <div class="editor-row">
+        <div class="editor-swatch" style="background:#1c1c2e"></div>
+        <span class="editor-label">Text</span>
+        <span class="editor-hex">#1c1c2e</span>
+      </div>
+      <div class="editor-row">
+        <div class="editor-swatch" style="background:#b87333"></div>
+        <span class="editor-label">Accent</span>
+        <span class="editor-hex">#b87333</span>
+      </div>
+      <div class="editor-row">
+        <div class="editor-swatch" style="background:#4f46e5"></div>
+        <span class="editor-label">Secondary</span>
+        <span class="editor-hex">#4f46e5</span>
+      </div>
+    </div>
+
+    <div class="sample-card">
+      <h3>Sample Component</h3>
+      <p>This card adapts to any Pantinal theme. Colors, borders, shadows -- everything follows the CSS variables.</p>
+      <div class="sample-tags">
+        <span class="tag tag-accent">CSS</span>
+        <span class="tag tag-secondary">Themes</span>
+        <span class="tag tag-green">Zero Deps</span>
+      </div>
+      <div class="sample-actions">
+        <button class="btn btn-primary">Export CSS</button>
+        <button class="btn btn-secondary">Copy JSON</button>
+      </div>
+    </div>
+
+    <div class="export-area">
+      <div class="export-buttons">
+        <button class="export-btn active">CSS</button>
+        <button class="export-btn">JSON</button>
+      </div>
+      <div class="export-code">[data-theme="light-clean"] {
+  --pn-bg: #f4f4f8;
+  --pn-surface: #ffffff;
+  --pn-text: #1c1c2e;
+  --pn-accent: #b87333;
+  --pn-secondary: #4f46e5;
+  /* ... 16 more variables */
+}</div>
+    </div>
+  </div>
+
+  <!-- CENTER DIVIDER -->
+  <div class="divider-line"></div>
+
+</body>
+</html>

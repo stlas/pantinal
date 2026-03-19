@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-copper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantinal Documentation</title>
+  <meta name="description" content="Pantinal documentation: Beginner guide, developer reference, and contributor handbook for the universal CSS theme editor.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+
+  <style>
+    /* ============================================================
+       BASE: Pantinal Design Tokens
+       ============================================================ */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    }
+
+    [data-theme="dark-copper"] {
+      --bg: #08080f;
+      --surface: #101018;
+      --surface-2: #161622;
+      --surface-3: #1e1e2e;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --text: #ececf4;
+      --text-dim: rgba(255,255,255,0.62);
+      --text-muted: rgba(255,255,255,0.38);
+      --accent: #d4915e;
+      --accent-bright: #e8a86e;
+      --accent-dim: rgba(212,145,94,0.14);
+      --accent-glow: rgba(212,145,94,0.25);
+      --accent-text: #08080f;
+      --secondary: #818cf8;
+      --secondary-dim: rgba(129,140,248,0.12);
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --shadow: rgba(0,0,0,0.4);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-bright); text-decoration: underline; }
+
+    img { max-width: 100%; height: auto; border-radius: 8px; }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,8,15,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo img { width: 28px; height: 28px; border-radius: 6px; }
+
+    .logo span { color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .header-nav a {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 150ms;
+    }
+
+    .header-nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .page-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 3rem;
+    }
+
+    /* ============================================================
+       SIDEBAR NAV
+       ============================================================ */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      padding-right: 1rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      padding-left: 12px;
+    }
+
+    .sidebar-links {
+      list-style: none;
+    }
+
+    .sidebar-links li a {
+      display: block;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 150ms;
+    }
+
+    .sidebar-links li a:hover {
+      color: var(--text);
+      background: var(--accent-dim);
+      text-decoration: none;
+    }
+
+    .sidebar-links li a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* ============================================================
+       AUDIENCE TAB SWITCHER
+       ============================================================ */
+    .audience-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 2rem;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .audience-tab {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 200ms;
+      text-align: center;
+    }
+
+    .audience-tab:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .audience-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .audience-tab .tab-icon {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    .audience-tab .tab-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    /* ============================================================
+       CONTENT PANELS
+       ============================================================ */
+    .doc-panel { display: none; }
+    .doc-panel.active { display: block; }
+
+    .doc-content {
+      min-width: 0;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY
+       ============================================================ */
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h2:first-child { margin-top: 0; }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-bright);
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 1rem; }
+
+    ul, ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li { margin-bottom: 0.4rem; }
+
+    strong { color: var(--text); }
+
+    /* ============================================================
+       CODE BLOCKS
+       ============================================================ */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent-bright);
+    }
+
+    .code-block {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+
+    .copy-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-dim);
+      tab-size: 2;
+    }
+
+    /* Standalone pre without header */
+    pre.standalone {
+      border-radius: 8px;
+    }
+
+    /* Syntax colors */
+    .kw { color: var(--secondary); }         /* keywords */
+    .str { color: var(--green); }             /* strings */
+    .fn { color: var(--accent-bright); }      /* functions */
+    .cm { color: var(--text-muted); }         /* comments */
+    .num { color: var(--yellow); }            /* numbers */
+    .tag { color: var(--red); }               /* html tags */
+    .attr { color: var(--accent); }           /* attributes */
+    .val { color: var(--green); }             /* values */
+    .prop { color: var(--secondary); }        /* css properties */
+
+    /* ============================================================
+       CALLOUTS / NOTES
+       ============================================================ */
+    .callout {
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid;
+      font-size: 0.92rem;
+    }
+
+    .callout-tip {
+      background: rgba(34,197,94,0.08);
+      border-color: var(--green);
+    }
+
+    .callout-tip .callout-title { color: var(--green); }
+
+    .callout-info {
+      background: var(--secondary-dim);
+      border-color: var(--secondary);
+    }
+
+    .callout-info .callout-title { color: var(--secondary); }
+
+    .callout-warn {
+      background: rgba(234,179,8,0.08);
+      border-color: var(--yellow);
+    }
+
+    .callout-warn .callout-title { color: var(--yellow); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    /* ============================================================
+       SCREENSHOTS
+       ============================================================ */
+    .screenshot {
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px var(--shadow);
+    }
+
+    .screenshot img {
+      display: block;
+      width: 100%;
+      border-radius: 0;
+    }
+
+    .screenshot-caption {
+      padding: 8px 16px;
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ============================================================
+       TABLES
+       ============================================================ */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--border-hover);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    tr:hover td {
+      background: var(--accent-dim);
+    }
+
+    td code {
+      font-size: 0.82em;
+    }
+
+    /* ============================================================
+       FEATURE GRID
+       ============================================================ */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: border-color 200ms;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .feature-card h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .feature-card p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       CSS VARIABLE COLOR TABLE
+       ============================================================ */
+    .var-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid var(--border-hover);
+    }
+
+    /* ============================================================
+       STEP INDICATORS
+       ============================================================ */
+    .step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .step-content { flex: 1; min-width: 0; }
+
+    .step-content h4 { margin-top: 0; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1.5rem;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        padding-right: 0;
+      }
+
+      .audience-tabs {
+        flex-direction: column;
+      }
+
+      h1 { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .header-nav { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       HEADER
+       ======================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo">
+        <img src="../assets/logo.svg" alt="Pantinal" width="28" height="28">
+        Pantinal <span>Docs</span>
+      </a>
+      <nav class="header-nav">
+        <a href="../">Home</a>
+        <a href="../#demo">Live Demo</a>
+        <a href="https://github.com/stlas/pantinal">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       PAGE LAYOUT
+       ======================================================== -->
+  <div class="page-layout">
+
+    <!-- ======================================================
+         SIDEBAR
+         ====================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Sidebar content is dynamically updated when switching tabs -->
+    </aside>
+
+    <!-- ======================================================
+         MAIN CONTENT
+         ====================================================== -->
+    <main class="doc-content">
+
+      <!-- Audience Switcher -->
+      <div class="audience-tabs" role="tablist">
+        <button class="audience-tab active" data-tab="beginner" role="tab" aria-selected="true">
+          <span class="tab-icon">&#127793;</span>
+          Getting Started
+          <span class="tab-sub">For Beginners</span>
+        </button>
+        <button class="audience-tab" data-tab="developer" role="tab" aria-selected="false">
+          <span class="tab-icon">&#9874;</span>
+          Developer Guide
+          <span class="tab-sub">Full Reference</span>
+        </button>
+        <button class="audience-tab" data-tab="contributor" role="tab" aria-selected="false">
+          <span class="tab-icon">&#129309;</span>
+          Contributing
+          <span class="tab-sub">Fork &amp; Extend</span>
+        </button>
+      </div>
+
+
+      <!-- ====================================================
+           TAB 1: BEGINNER
+           ==================================================== -->
+      <div class="doc-panel active" id="panel-beginner">
+
+        <h1><span class="accent">Getting Started</span> with Pantinal</h1>
+        <p class="subtitle">
+          Pantinal lets you add beautiful, switchable color themes to any website.
+          No experience with JavaScript frameworks needed &mdash; if you can write basic HTML, you can use Pantinal.
+        </p>
+
+        <div class="screenshot">
+          <img src="img/hero-overview.png" alt="Pantinal landing page with hero section" loading="lazy">
+          <div class="screenshot-caption">The Pantinal landing page &mdash; your website can look like this too.</div>
+        </div>
+
+        <h2 id="b-what">What is Pantinal?</h2>
+
+        <p>Pantinal is a <strong>theme editor</strong> for websites. It gives your visitors a dropdown (called the <em>Theme Shuttle</em>) where they can switch between different color schemes &mdash; light mode, dark mode, or any custom palette you create.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4>Zero Dependencies</h4>
+            <p>No React, no npm, no build tools. Just one JavaScript file you add to your HTML page.</p>
+          </div>
+          <div class="feature-card">
+            <h4>8 Built-in Themes</h4>
+            <p>Dark Copper, Dark Indigo, Dark Emerald, Midnight Rose, Glassmorphism, Light Clean, Light Arctic, Light Sand.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Live Preview</h4>
+            <p>Every theme option shows a tiny color preview so you know what you're picking before you click.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Works Everywhere</h4>
+            <p>Vanilla HTML, React, Vue, Astro, WordPress &mdash; it's just CSS variables under the hood.</p>
+          </div>
+        </div>
+
+        <h2 id="b-setup">Setup in 3 Steps</h2>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Download pantinal.js</h4>
+            <p>Get the file from <a href="https://github.com/stlas/pantinal">GitHub</a> or include it from a CDN. It's a single file &mdash; no installation needed.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Add it to your HTML</h4>
+            <p>Put these two things in your page: a container element and the script tag.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Initialize Pantinal</h4>
+            <p>One line of JavaScript creates the complete theme editor on your page.</p>
+          </div>
+        </div>
+
+        <h3>Complete Minimal Example</h3>
+
+        <p>Copy this entire file, save it as <code>index.html</code>, and open it in your browser:</p>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span>HTML &mdash; Complete Working Page</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">data-theme</span>=<span class="str">"dark-copper"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>My Themed Page<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="cm">/* Use Pantinal's CSS variables to style your page */</span>
+    <span class="kw">body</span> {
+      <span class="prop">background</span>: <span class="fn">var</span>(<span class="val">--pn-bg</span>);
+      <span class="prop">color</span>: <span class="fn">var</span>(<span class="val">--pn-text</span>);
+      <span class="prop">font-family</span>: <span class="val">sans-serif</span>;
+      <span class="prop">padding</span>: <span class="num">2rem</span>;
+    }
+    <span class="kw">h1</span> { <span class="prop">color</span>: <span class="fn">var</span>(<span class="val">--pn-accent</span>); }
+    <span class="kw">.card</span> {
+      <span class="prop">background</span>: <span class="fn">var</span>(<span class="val">--pn-surface</span>);
+      <span class="prop">border</span>: <span class="num">1px</span> <span class="val">solid</span> <span class="fn">var</span>(<span class="val">--pn-border</span>);
+      <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="val">--pn-radius</span>);
+      <span class="prop">padding</span>: <span class="num">1.5rem</span>;
+      <span class="prop">margin-top</span>: <span class="num">1rem</span>;
+    }
+    <span class="kw">button</span> {
+      <span class="prop">background</span>: <span class="fn">var</span>(<span class="val">--pn-accent</span>);
+      <span class="prop">color</span>: <span class="fn">var</span>(<span class="val">--pn-accent-text</span>);
+      <span class="prop">border</span>: <span class="val">none</span>;
+      <span class="prop">padding</span>: <span class="num">10px 20px</span>;
+      <span class="prop">border-radius</span>: <span class="num">6px</span>;
+      <span class="prop">cursor</span>: <span class="val">pointer</span>;
+    }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="cm">&lt;!-- This is where the Theme Shuttle appears --&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"theme-editor"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+  <span class="tag">&lt;h1&gt;</span>My Themed Website<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This card uses Pantinal CSS variables.<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;button&gt;</span>Themed Button<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+
+  <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"pantinal.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+  <span class="tag">&lt;script&gt;</span>
+    <span class="kw">new</span> <span class="fn">Pantinal</span>(
+      <span class="kw">document</span>.<span class="fn">getElementById</span>(<span class="str">'theme-editor'</span>),
+      { <span class="attr">theme</span>: <span class="str">'dark-copper'</span> }
+    );
+  <span class="tag">&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Tip</div>
+          That's it! Open this HTML file in a browser and you'll see a dropdown to switch between 8 themes. Every color on the page changes instantly.
+        </div>
+
+        <h2 id="b-variables">Understanding CSS Variables</h2>
+
+        <p>Pantinal works with <strong>CSS Custom Properties</strong> (also called CSS variables). These are special names starting with <code>--pn-</code> that hold color values. When Pantinal switches a theme, it changes these values &mdash; and everything using them updates automatically.</p>
+
+        <h3>The Most Important Variables</h3>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Variable</th><th>What It Colors</th><th>Example</th></tr>
+            <tr><td><code>--pn-bg</code></td><td>Page background</td><td><span class="var-swatch" style="background:#08080f"></span><code>#08080f</code></td></tr>
+            <tr><td><code>--pn-surface</code></td><td>Cards, panels, boxes</td><td><span class="var-swatch" style="background:#101018"></span><code>#101018</code></td></tr>
+            <tr><td><code>--pn-text</code></td><td>Main readable text</td><td><span class="var-swatch" style="background:#ececf4"></span><code>#ececf4</code></td></tr>
+            <tr><td><code>--pn-text-dim</code></td><td>Secondary/less important text</td><td><span class="var-swatch" style="background:rgba(255,255,255,0.62)"></span><code>rgba(...0.62)</code></td></tr>
+            <tr><td><code>--pn-accent</code></td><td>Buttons, links, highlights</td><td><span class="var-swatch" style="background:#d4915e"></span><code>#d4915e</code></td></tr>
+            <tr><td><code>--pn-accent-text</code></td><td>Text ON accent-colored buttons</td><td><span class="var-swatch" style="background:#08080f"></span><code>#08080f</code></td></tr>
+            <tr><td><code>--pn-border</code></td><td>Card borders, dividers</td><td><span class="var-swatch" style="background:rgba(255,255,255,0.07)"></span><code>rgba(...0.07)</code></td></tr>
+            <tr><td><code>--pn-radius</code></td><td>Corner roundness</td><td><code>8px</code></td></tr>
+          </table>
+        </div>
+
+        <h3>Using Variables in Your CSS</h3>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span>CSS</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code><span class="cm">/* Instead of hardcoding colors like this: */</span>
+<span class="kw">.card</span> {
+  <span class="prop">background</span>: <span class="str">#101018</span>;  <span class="cm">/* hardcoded = won't change with themes */</span>
+}
+
+<span class="cm">/* Use Pantinal variables like this: */</span>
+<span class="kw">.card</span> {
+  <span class="prop">background</span>: <span class="fn">var</span>(<span class="val">--pn-surface</span>);  <span class="cm">/* adapts to every theme automatically */</span>
+  <span class="prop">border</span>: <span class="num">1px</span> <span class="val">solid</span> <span class="fn">var</span>(<span class="val">--pn-border</span>);
+  <span class="prop">color</span>: <span class="fn">var</span>(<span class="val">--pn-text</span>);
+  <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="val">--pn-radius</span>);
+}</code></pre>
+        </div>
+
+        <div class="screenshot">
+          <img src="img/light-theme-demo.png" alt="Pantinal with Light Clean theme applied" loading="lazy">
+          <div class="screenshot-caption">The same page with "Light Clean" theme &mdash; all colors update automatically.</div>
+        </div>
+
+        <h2 id="b-shuttle">The Theme Shuttle</h2>
+
+        <p>The Theme Shuttle is the dropdown that lets users pick a theme. It shows a tiny preview of each theme's colors so users know what they're choosing.</p>
+
+        <div class="screenshot">
+          <img src="img/shuttle-dropdown-open.png" alt="Theme Shuttle dropdown open showing all themes" loading="lazy">
+          <div class="screenshot-caption">The Theme Shuttle with both the Compact (left) and Preview (right) variants.</div>
+        </div>
+
+        <h2 id="b-themes">Built-in Themes</h2>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Theme ID</th><th>Name</th><th>Type</th><th>Description</th></tr>
+            <tr><td><code>dark-copper</code></td><td>Dark Copper</td><td>Dark</td><td>Warm copper &amp; gold on deep black</td></tr>
+            <tr><td><code>dark-indigo</code></td><td>Dark Indigo</td><td>Dark</td><td>Cool indigo &amp; purple tones</td></tr>
+            <tr><td><code>dark-emerald</code></td><td>Dark Emerald</td><td>Dark</td><td>Nature-inspired green palette</td></tr>
+            <tr><td><code>dark-rose</code></td><td>Midnight Rose</td><td>Dark</td><td>Pink &amp; rose on midnight</td></tr>
+            <tr><td><code>glass</code></td><td>Glassmorphism</td><td>Special</td><td>Translucent frosted glass</td></tr>
+            <tr><td><code>light-clean</code></td><td>Light Clean</td><td>Light</td><td>White background, copper accent</td></tr>
+            <tr><td><code>light-arctic</code></td><td>Light Arctic</td><td>Light</td><td>Cool blue-white palette</td></tr>
+            <tr><td><code>light-sand</code></td><td>Light Sand</td><td>Light</td><td>Warm beige tones</td></tr>
+          </table>
+        </div>
+
+        <h2 id="b-tips">Beginner Tips</h2>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Start simple</div>
+          Begin by replacing your hardcoded colors with just 5 variables: <code>--pn-bg</code>, <code>--pn-surface</code>, <code>--pn-text</code>, <code>--pn-accent</code>, and <code>--pn-border</code>. That covers 90% of use cases.
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Detect user preference</div>
+          You can start with the user's OS preference (dark/light mode):
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span>JavaScript</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code><span class="kw">const</span> prefersDark = <span class="kw">window</span>.<span class="fn">matchMedia</span>(<span class="str">'(prefers-color-scheme: dark)'</span>).matches;
+
+<span class="kw">new</span> <span class="fn">Pantinal</span>(container, {
+  <span class="attr">theme</span>: prefersDark ? <span class="str">'dark-copper'</span> : <span class="str">'light-clean'</span>
+});</code></pre>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Smooth transitions</div>
+          Add this CSS to make theme switches look buttery smooth:
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span>CSS</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code><span class="kw">*</span> {
+  <span class="prop">transition</span>: <span class="val">background-color</span> <span class="num">0.3s</span>, <span class="val">color</span> <span class="num">0.3s</span>, <span class="val">border-color</span> <span class="num">0.3s</span>;
+}</code></pre>
+        </div>
+
+      </div> <!-- end panel-beginner -->
+
+
+      <!-- ====================================================
+           TAB 2: DEVELOPER
+           ==================================================== -->
+      <div class="doc-panel" id="panel-developer">
+
+        <h1><span class="accent">Developer</span> Reference</h1>
+        <p class="subtitle">
+          Complete API documentation, all CSS custom properties, integration patterns, and advanced configuration. Assumes familiarity with HTML, CSS, and JavaScript.
+        </p>
+
+        <h2 id="d-install">Installation</h2>
+
+        <h3>CDN</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"https://unpkg.com/pantinal/dist/pantinal.min.js"</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+        </div>
+
+        <h3>npm</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>Shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>npm install pantinal</code></pre>
+        </div>
+
+        <h3>ES Module Import</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">import</span> Pantinal <span class="kw">from</span> <span class="str">'pantinal'</span>;
+
+<span class="cm">// or CommonJS</span>
+<span class="kw">const</span> Pantinal = <span class="fn">require</span>(<span class="str">'pantinal'</span>);</code></pre>
+        </div>
+
+        <h2 id="d-constructor">Constructor</h2>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">const</span> editor = <span class="kw">new</span> <span class="fn">Pantinal</span>(container, options);</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+            <tr><td><code>container</code></td><td><code>HTMLElement</code></td><td><em>required</em></td><td>DOM element to render the editor into</td></tr>
+            <tr><td><code>options.theme</code></td><td><code>string</code></td><td><code>'dark-copper'</code></td><td>Initial theme ID</td></tr>
+            <tr><td><code>options.locale</code></td><td><code>string</code></td><td><code>'en'</code></td><td>UI language (<code>'en'</code>, <code>'de'</code>, or custom)</td></tr>
+            <tr><td><code>options.onThemeChange</code></td><td><code>function</code></td><td><code>null</code></td><td>Callback: <code>(themeObject) =&gt; {}</code></td></tr>
+            <tr><td><code>options.previewComponent</code></td><td><code>HTMLElement</code></td><td><code>null</code></td><td>External element to also apply theme variables to</td></tr>
+            <tr><td><code>options.persist</code></td><td><code>boolean|string</code></td><td><code>false</code></td><td><code>true</code> = localStorage key <code>'pantinal-theme'</code>; string = custom key</td></tr>
+          </table>
+        </div>
+
+        <h2 id="d-methods">Public Methods</h2>
+
+        <h3>setTheme(themeId)</h3>
+        <p>Apply a theme by its ID. Triggers <code>onThemeChange</code> callback.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>editor.<span class="fn">setTheme</span>(<span class="str">'dark-indigo'</span>);</code></pre>
+        </div>
+
+        <h3>getTheme()</h3>
+        <p>Returns the current theme object with all resolved variables.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">const</span> theme = editor.<span class="fn">getTheme</span>();
+<span class="cm">// { id, name, description, category, vars, customized }</span></code></pre>
+        </div>
+
+        <h3>exportCSS(selector?)</h3>
+        <p>Export current theme as a CSS custom properties block. Default selector: <code>[data-theme="&lt;id&gt;"]</code>.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">const</span> css = editor.<span class="fn">exportCSS</span>();
+<span class="cm">// or with custom selector:</span>
+<span class="kw">const</span> css = editor.<span class="fn">exportCSS</span>(<span class="str">':root'</span>);</code></pre>
+        </div>
+
+        <h3>exportJSON()</h3>
+        <p>Export current theme as a pretty-printed JSON string.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">const</span> json = editor.<span class="fn">exportJSON</span>();
+<span class="kw">const</span> parsed = <span class="kw">JSON</span>.<span class="fn">parse</span>(json);</code></pre>
+        </div>
+
+        <h3>addTheme(themeObject)</h3>
+        <p>Register a custom theme. It immediately appears in the shuttle dropdown.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>editor.<span class="fn">addTheme</span>({
+  <span class="attr">id</span>: <span class="str">'cyberpunk-neon'</span>,
+  <span class="attr">name</span>: { <span class="attr">en</span>: <span class="str">'Cyberpunk Neon'</span>, <span class="attr">de</span>: <span class="str">'Cyberpunk Neon'</span> },
+  <span class="attr">description</span>: { <span class="attr">en</span>: <span class="str">'Neon on dark blue'</span>, <span class="attr">de</span>: <span class="str">'Neon auf Dunkelblau'</span> },
+  <span class="attr">category</span>: <span class="str">'dark'</span>,
+  <span class="attr">vars</span>: {
+    <span class="str">'--pn-bg'</span>:           <span class="str">'#0a0e27'</span>,
+    <span class="str">'--pn-surface'</span>:      <span class="str">'#151a3a'</span>,
+    <span class="str">'--pn-surface-2'</span>:    <span class="str">'#1f2850'</span>,
+    <span class="str">'--pn-surface-3'</span>:    <span class="str">'#2a3466'</span>,
+    <span class="str">'--pn-border'</span>:       <span class="str">'rgba(0,255,255,0.1)'</span>,
+    <span class="str">'--pn-border-hover'</span>: <span class="str">'rgba(0,255,255,0.2)'</span>,
+    <span class="str">'--pn-text'</span>:         <span class="str">'#00ffff'</span>,
+    <span class="str">'--pn-text-dim'</span>:     <span class="str">'rgba(0,255,255,0.6)'</span>,
+    <span class="str">'--pn-text-muted'</span>:   <span class="str">'rgba(0,255,255,0.3)'</span>,
+    <span class="str">'--pn-accent'</span>:       <span class="str">'#ff006e'</span>,
+    <span class="str">'--pn-accent-bright'</span>:<span class="str">'#ff3385'</span>,
+    <span class="str">'--pn-accent-dim'</span>:   <span class="str">'rgba(255,0,110,0.15)'</span>,
+    <span class="str">'--pn-accent-glow'</span>:  <span class="str">'rgba(255,0,110,0.3)'</span>,
+    <span class="str">'--pn-accent-text'</span>:  <span class="str">'#0a0e27'</span>,
+    <span class="str">'--pn-secondary'</span>:    <span class="str">'#00ff00'</span>,
+    <span class="str">'--pn-secondary-dim'</span>:<span class="str">'rgba(0,255,0,0.12)'</span>,
+    <span class="str">'--pn-green'</span>:        <span class="str">'#39ff14'</span>,
+    <span class="str">'--pn-yellow'</span>:       <span class="str">'#ffff00'</span>,
+    <span class="str">'--pn-red'</span>:          <span class="str">'#ff0040'</span>,
+    <span class="str">'--pn-shadow'</span>:       <span class="str">'rgba(0,0,0,0.7)'</span>,
+    <span class="str">'--pn-radius'</span>:       <span class="str">'12px'</span>
+  }
+});</code></pre>
+        </div>
+
+        <h3>addLocale(code, strings)</h3>
+        <p>Add translation strings for the UI.</p>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>editor.<span class="fn">addLocale</span>(<span class="str">'fr'</span>, {
+  <span class="str">'shuttle.title'</span>:      <span class="str">'Th&egrave;mes'</span>,
+  <span class="str">'shuttle.dark'</span>:       <span class="str">'Sombre'</span>,
+  <span class="str">'shuttle.light'</span>:      <span class="str">'Clair'</span>,
+  <span class="str">'editor.customize'</span>:   <span class="str">'Personnaliser'</span>,
+  <span class="str">'editor.export'</span>:      <span class="str">'Exporter'</span>,
+  <span class="str">'export.css'</span>:         <span class="str">'Copier CSS'</span>,
+  <span class="str">'export.json'</span>:        <span class="str">'Copier JSON'</span>,
+  <span class="str">'export.copied'</span>:      <span class="str">'Copi&eacute;!'</span>
+});
+editor.<span class="fn">setLocale</span>(<span class="str">'fr'</span>);</code></pre>
+        </div>
+
+        <h3>setLocale(code) &amp; destroy()</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>editor.<span class="fn">setLocale</span>(<span class="str">'de'</span>);   <span class="cm">// Switch language</span>
+editor.<span class="fn">destroy</span>();            <span class="cm">// Remove editor, clean up listeners</span></code></pre>
+        </div>
+
+        <h2 id="d-statics">Static Properties</h2>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+            <tr><td><code>Pantinal.VERSION</code></td><td><code>string</code></td><td>Library version (e.g. <code>'1.0.0'</code>)</td></tr>
+            <tr><td><code>Pantinal.PREFIX</code></td><td><code>string</code></td><td>CSS variable prefix (<code>'--pn-'</code>)</td></tr>
+            <tr><td><code>Pantinal.CSS_VARS</code></td><td><code>string[]</code></td><td>All variable names (without prefix)</td></tr>
+            <tr><td><code>Pantinal.THEME_IDS</code></td><td><code>string[]</code></td><td>Array of built-in theme IDs</td></tr>
+            <tr><td><code>Pantinal.LOCALES</code></td><td><code>string[]</code></td><td>Available locale codes</td></tr>
+          </table>
+        </div>
+
+        <h2 id="d-variables">All 21 CSS Variables</h2>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Variable</th><th>Purpose</th><th>Dark Copper</th></tr>
+            <tr><td><code>--pn-bg</code></td><td>Page background</td><td><span class="var-swatch" style="background:#08080f"></span><code>#08080f</code></td></tr>
+            <tr><td><code>--pn-surface</code></td><td>Card/panel background</td><td><span class="var-swatch" style="background:#101018"></span><code>#101018</code></td></tr>
+            <tr><td><code>--pn-surface-2</code></td><td>Nested panels, 2nd level</td><td><span class="var-swatch" style="background:#161622"></span><code>#161622</code></td></tr>
+            <tr><td><code>--pn-surface-3</code></td><td>3rd level, hover states</td><td><span class="var-swatch" style="background:#1e1e2e"></span><code>#1e1e2e</code></td></tr>
+            <tr><td><code>--pn-border</code></td><td>Default borders</td><td><code>rgba(255,255,255,0.07)</code></td></tr>
+            <tr><td><code>--pn-border-hover</code></td><td>Borders on hover</td><td><code>rgba(255,255,255,0.14)</code></td></tr>
+            <tr><td><code>--pn-text</code></td><td>Primary text</td><td><span class="var-swatch" style="background:#ececf4"></span><code>#ececf4</code></td></tr>
+            <tr><td><code>--pn-text-dim</code></td><td>Secondary text</td><td><code>rgba(255,255,255,0.62)</code></td></tr>
+            <tr><td><code>--pn-text-muted</code></td><td>Hint/disabled text</td><td><code>rgba(255,255,255,0.38)</code></td></tr>
+            <tr><td><code>--pn-accent</code></td><td>Primary interactive color</td><td><span class="var-swatch" style="background:#d4915e"></span><code>#d4915e</code></td></tr>
+            <tr><td><code>--pn-accent-bright</code></td><td>Brighter accent (hover)</td><td><span class="var-swatch" style="background:#e8a86e"></span><code>#e8a86e</code></td></tr>
+            <tr><td><code>--pn-accent-dim</code></td><td>Low-opacity accent bg</td><td><code>rgba(212,145,94,0.14)</code></td></tr>
+            <tr><td><code>--pn-accent-glow</code></td><td>Accent glow effect</td><td><code>rgba(212,145,94,0.25)</code></td></tr>
+            <tr><td><code>--pn-accent-text</code></td><td>Text ON accent bg</td><td><span class="var-swatch" style="background:#08080f"></span><code>#08080f</code></td></tr>
+            <tr><td><code>--pn-secondary</code></td><td>Secondary interactive color</td><td><span class="var-swatch" style="background:#818cf8"></span><code>#818cf8</code></td></tr>
+            <tr><td><code>--pn-secondary-dim</code></td><td>Secondary low-opacity</td><td><code>rgba(129,140,248,0.12)</code></td></tr>
+            <tr><td><code>--pn-green</code></td><td>Success indicator</td><td><span class="var-swatch" style="background:#22c55e"></span><code>#22c55e</code></td></tr>
+            <tr><td><code>--pn-yellow</code></td><td>Warning indicator</td><td><span class="var-swatch" style="background:#eab308"></span><code>#eab308</code></td></tr>
+            <tr><td><code>--pn-red</code></td><td>Error/danger indicator</td><td><span class="var-swatch" style="background:#ef4444"></span><code>#ef4444</code></td></tr>
+            <tr><td><code>--pn-shadow</code></td><td>Box shadow color</td><td><code>rgba(0,0,0,0.4)</code></td></tr>
+            <tr><td><code>--pn-radius</code></td><td>Border radius</td><td><code>8px</code></td></tr>
+          </table>
+        </div>
+
+        <h2 id="d-integrations">Framework Integration</h2>
+
+        <h3>React</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>React / JSX</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">import</span> { useEffect, useRef } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> Pantinal <span class="kw">from</span> <span class="str">'pantinal'</span>;
+
+<span class="kw">export function</span> <span class="fn">ThemeEditor</span>() {
+  <span class="kw">const</span> ref = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(() =&gt; {
+    <span class="kw">const</span> editor = <span class="kw">new</span> <span class="fn">Pantinal</span>(ref.current, {
+      <span class="attr">theme</span>: <span class="str">'dark-copper'</span>,
+      <span class="attr">onThemeChange</span>: (theme) =&gt; {
+        <span class="kw">console</span>.<span class="fn">log</span>(<span class="str">'Theme:'</span>, theme.id);
+      }
+    });
+    <span class="kw">return</span> () =&gt; editor.<span class="fn">destroy</span>();
+  }, []);
+
+  <span class="kw">return</span> <span class="tag">&lt;div</span> <span class="attr">ref</span>={ref} <span class="tag">/&gt;</span>;
+}</code></pre>
+        </div>
+
+        <h3>Vue 3</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>Vue SFC</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="tag">&lt;template&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">ref</span>=<span class="str">"editorRef"</span><span class="tag">&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;/template&gt;</span>
+
+<span class="tag">&lt;script setup&gt;</span>
+<span class="kw">import</span> { ref, onMounted, onBeforeUnmount } <span class="kw">from</span> <span class="str">'vue'</span>;
+<span class="kw">import</span> Pantinal <span class="kw">from</span> <span class="str">'pantinal'</span>;
+
+<span class="kw">const</span> editorRef = <span class="fn">ref</span>(<span class="kw">null</span>);
+<span class="kw">let</span> pantinal = <span class="kw">null</span>;
+
+<span class="fn">onMounted</span>(() =&gt; {
+  pantinal = <span class="kw">new</span> <span class="fn">Pantinal</span>(editorRef.value, {
+    <span class="attr">theme</span>: <span class="str">'dark-copper'</span>,
+    <span class="attr">locale</span>: <span class="str">'de'</span>
+  });
+});
+
+<span class="fn">onBeforeUnmount</span>(() =&gt; pantinal?.<span class="fn">destroy</span>());
+<span class="tag">&lt;/script&gt;</span></code></pre>
+        </div>
+
+        <h3>Astro</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>Astro Component</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="tag">---</span>
+<span class="cm">// ThemeEditor.astro</span>
+<span class="tag">---</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"pantinal-editor"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+  <span class="kw">import</span> Pantinal <span class="kw">from</span> <span class="str">'pantinal'</span>;
+  <span class="kw">new</span> <span class="fn">Pantinal</span>(
+    <span class="kw">document</span>.<span class="fn">getElementById</span>(<span class="str">'pantinal-editor'</span>),
+    { <span class="attr">theme</span>: <span class="str">'dark-copper'</span> }
+  );
+<span class="tag">&lt;/script&gt;</span></code></pre>
+        </div>
+
+        <h2 id="d-i18n">Internationalization (i18n)</h2>
+
+        <p>All UI strings are translatable. Built-in: <code>en</code> and <code>de</code>.</p>
+
+        <h3>All i18n Keys</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Key</th><th>English</th><th>German</th></tr>
+            <tr><td><code>shuttle.title</code></td><td>Theme</td><td>Theme</td></tr>
+            <tr><td><code>shuttle.dark</code></td><td>Dark Themes</td><td>Dunkle Themes</td></tr>
+            <tr><td><code>shuttle.light</code></td><td>Light Themes</td><td>Helle Themes</td></tr>
+            <tr><td><code>shuttle.special</code></td><td>Special</td><td>Spezial</td></tr>
+            <tr><td><code>editor.customize</code></td><td>Customize</td><td>Anpassen</td></tr>
+            <tr><td><code>editor.export</code></td><td>Export</td><td>Exportieren</td></tr>
+            <tr><td><code>editor.reset</code></td><td>Reset to Preset</td><td>Auf Vorlage zur&uuml;cksetzen</td></tr>
+            <tr><td><code>editor.colors</code></td><td>Colors</td><td>Farben</td></tr>
+            <tr><td><code>editor.bg</code></td><td>Background</td><td>Hintergrund</td></tr>
+            <tr><td><code>editor.surface</code></td><td>Surface</td><td>Oberfl&auml;che</td></tr>
+            <tr><td><code>editor.text</code></td><td>Text</td><td>Text</td></tr>
+            <tr><td><code>editor.accent</code></td><td>Accent</td><td>Akzent</td></tr>
+            <tr><td><code>editor.secondary</code></td><td>Secondary</td><td>Sekund&auml;r</td></tr>
+            <tr><td><code>export.title</code></td><td>Export Theme</td><td>Theme exportieren</td></tr>
+            <tr><td><code>export.css</code></td><td>Copy CSS</td><td>CSS kopieren</td></tr>
+            <tr><td><code>export.json</code></td><td>Copy JSON</td><td>JSON kopieren</td></tr>
+            <tr><td><code>export.copied</code></td><td>Copied!</td><td>Kopiert!</td></tr>
+          </table>
+        </div>
+
+        <h2 id="d-events">Events &amp; Callbacks</h2>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">const</span> editor = <span class="kw">new</span> <span class="fn">Pantinal</span>(container, {
+  <span class="fn">onThemeChange</span>: (theme) =&gt; {
+    <span class="cm">// theme = {</span>
+    <span class="cm">//   id: string,</span>
+    <span class="cm">//   name: string,</span>
+    <span class="cm">//   description: { en: '...', de: '...' },</span>
+    <span class="cm">//   category: 'dark' | 'light',</span>
+    <span class="cm">//   vars: { '--pn-bg': '#...', ... },</span>
+    <span class="cm">//   customized: boolean</span>
+    <span class="cm">// }</span>
+
+    <span class="cm">// Save to server</span>
+    <span class="fn">fetch</span>(<span class="str">'/api/user/theme'</span>, {
+      <span class="attr">method</span>: <span class="str">'POST'</span>,
+      <span class="attr">body</span>: <span class="kw">JSON</span>.<span class="fn">stringify</span>(theme)
+    });
+  }
+});</code></pre>
+        </div>
+
+        <p>The callback fires when:</p>
+        <ul>
+          <li>User clicks a theme in the shuttle</li>
+          <li>User customizes colors in the editor</li>
+          <li>User clicks "Reset to Preset"</li>
+          <li><code>setTheme()</code> is called programmatically</li>
+        </ul>
+
+        <h2 id="d-advanced">Advanced Patterns</h2>
+
+        <h3>Scoped Themes (Multiple Sections)</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>HTML</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="tag">&lt;div</span> <span class="attr">data-theme</span>=<span class="str">"dark-copper"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Dark Section<span class="tag">&lt;/h2&gt;</span>
+  <span class="cm">&lt;!-- Uses --pn-* from dark-copper --&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">data-theme</span>=<span class="str">"light-clean"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Light Section<span class="tag">&lt;/h2&gt;</span>
+  <span class="cm">&lt;!-- Uses --pn-* from light-clean --&gt;</span>
+<span class="tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <h3>Custom Variable Prefix Remapping</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>CSS</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="cm">/* Map Pantinal vars to your own naming scheme */</span>
+<span class="kw">:root</span> {
+  <span class="prop">--my-bg</span>:     <span class="fn">var</span>(<span class="val">--pn-bg</span>);
+  <span class="prop">--my-text</span>:   <span class="fn">var</span>(<span class="val">--pn-text</span>);
+  <span class="prop">--my-accent</span>: <span class="fn">var</span>(<span class="val">--pn-accent</span>);
+}
+
+<span class="cm">/* Then use your own names in all CSS */</span>
+<span class="kw">body</span> { <span class="prop">background</span>: <span class="fn">var</span>(<span class="val">--my-bg</span>); }</code></pre>
+        </div>
+
+        <h3>Shuttle-Only Mode (No Editor Panel)</h3>
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="kw">new</span> <span class="fn">Pantinal</span>(container, {
+  <span class="attr">showEditor</span>: <span class="kw">false</span>,
+  <span class="attr">showExport</span>: <span class="kw">false</span>
+  <span class="cm">// Only the Theme Shuttle dropdown is shown</span>
+});</code></pre>
+        </div>
+
+        <h2 id="d-troubleshoot">Troubleshooting</h2>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">Theme not applying?</div>
+          Make sure your <code>&lt;html&gt;</code> tag has <code>data-theme="dark-copper"</code> (or any valid theme ID). Pantinal sets this attribute when switching themes.
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">Copy button not working?</div>
+          Clipboard API requires HTTPS or localhost. The fallback uses a hidden textarea + <code>execCommand('copy')</code>.
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Bundle size</div>
+          ~25-30 KB minified, self-contained. All styles and themes are included &mdash; no separate CSS file needed.
+        </div>
+
+      </div> <!-- end panel-developer -->
+
+
+      <!-- ====================================================
+           TAB 3: CONTRIBUTOR
+           ==================================================== -->
+      <div class="doc-panel" id="panel-contributor">
+
+        <h1><span class="accent">Contributing</span> to Pantinal</h1>
+        <p class="subtitle">
+          Want to add features, fix bugs, or create new themes?
+          Here's everything you need to fork, build, and extend Pantinal.
+        </p>
+
+        <h2 id="c-setup">Setting Up Your Dev Environment</h2>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Fork &amp; Clone</h4>
+            <div class="code-block">
+              <div class="code-block-header"><span>Shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>git clone https://github.com/YOUR_NAME/pantinal.git
+cd pantinal</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Project Structure</h4>
+            <div class="code-block">
+              <div class="code-block-header"><span>Project Tree</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>pantinal/
+  src/
+    pantinal.js        <span class="cm"># Main library source (~55 KB)</span>
+  dist/
+    pantinal.min.js    <span class="cm"># Minified build</span>
+  docs/
+    index.html         <span class="cm"># This documentation</span>
+    GUIDE.md           <span class="cm"># English guide (Markdown)</span>
+    ANLEITUNG.md       <span class="cm"># German guide (Markdown)</span>
+  assets/
+    logo.svg           <span class="cm"># Pantinal logo</span>
+  index.html           <span class="cm"># Demo / landing page</span>
+  package.json
+  LICENSE</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Run Locally</h4>
+            <p>No build step needed! Just open <code>index.html</code> in a browser, or use a simple local server:</p>
+            <div class="code-block">
+              <div class="code-block-header"><span>Shell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code><span class="cm"># Python</span>
+python3 -m http.server 8080
+
+<span class="cm"># Node.js</span>
+npx serve .
+
+<span class="cm"># Then open http://localhost:8080</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="c-architecture">Architecture Overview</h2>
+
+        <p>Pantinal is a single-file, zero-dependency library. Everything lives in <code>src/pantinal.js</code>.</p>
+
+        <h3>Internal Structure</h3>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>Architecture</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="cm">// pantinal.js internal layout:</span>
+
+<span class="cm">// 1. Constants &amp; Theme Definitions (~lines 1-300)</span>
+<span class="cm">//    - CSS variable names</span>
+<span class="cm">//    - Built-in theme objects (dark-copper, dark-indigo, etc.)</span>
+<span class="cm">//    - i18n strings (en, de)</span>
+
+<span class="cm">// 2. Utility Functions (~lines 300-400)</span>
+<span class="cm">//    - toHex(), deepClone(), copyToClipboard()</span>
+<span class="cm">//    - el() DOM builder, uid() generator</span>
+
+<span class="cm">// 3. Pantinal Class (~lines 400-1400)</span>
+<span class="cm">//    - constructor(container, options)</span>
+<span class="cm">//    - _buildUI() - Creates all DOM elements</span>
+<span class="cm">//    - _buildShuttle() - Theme dropdown with previews</span>
+<span class="cm">//    - _buildEditor() - Color customization panel</span>
+<span class="cm">//    - _buildExport() - CSS/JSON export panel</span>
+<span class="cm">//    - _applyTheme() - Sets CSS variables on documentElement</span>
+<span class="cm">//    - _deriveColors() - Auto-generates dim/bright variants</span>
+<span class="cm">//    - Public API: setTheme, getTheme, exportCSS, etc.</span>
+
+<span class="cm">// 4. UMD Export (~last 10 lines)</span>
+<span class="cm">//    - Works as ES Module, CommonJS, or global</span></code></pre>
+        </div>
+
+        <h3>DOM Structure</h3>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>DOM Tree</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>.pn-root                         <span class="cm"># Scoped container</span>
+  .pn-shuttle-trigger              <span class="cm"># Dropdown button</span>
+  .pn-shuttle-panel                <span class="cm"># Dropdown panel</span>
+    .pn-shuttle-group-label        <span class="cm"># "Dark Themes" / "Light Themes"</span>
+    .pn-shuttle-option             <span class="cm"># Individual theme option</span>
+      .pn-mini-preview             <span class="cm"># 48x30px color preview</span>
+      .pn-shuttle-option-info      <span class="cm"># Name + description</span>
+  .pn-tabs                         <span class="cm"># "Customize" | "Export" tabs</span>
+  .pn-tab-panel                    <span class="cm"># Customize panel</span>
+    .pn-color-group                <span class="cm"># Editable color group</span>
+      input[type="color"]          <span class="cm"># Native color picker</span>
+      .pn-color-hex                <span class="cm"># Hex text input</span>
+    .pn-reset-btn                  <span class="cm"># Reset button</span>
+  .pn-tab-panel                    <span class="cm"># Export panel</span>
+    .pn-export-area                <span class="cm"># CSS/JSON textarea</span>
+    .pn-export-btns                <span class="cm"># Copy buttons</span>
+  .pn-copied-flash                 <span class="cm"># "Copied!" notification</span></code></pre>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Scoping</div>
+          All CSS classes use the <code>.pn-</code> prefix to avoid conflicts. The library injects a <code>&lt;style data-pantinal="1.0.0"&gt;</code> tag into <code>&lt;head&gt;</code>.
+        </div>
+
+        <h2 id="c-theme">Creating a New Built-in Theme</h2>
+
+        <p>To add a new theme to the library itself:</p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Find the themes array in pantinal.js</h4>
+            <p>Search for <code>const THEMES</code> near the top of the file. Each theme is an object with <code>id</code>, <code>name</code>, <code>description</code>, <code>category</code>, and <code>vars</code>.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Add your theme object</h4>
+            <div class="code-block">
+              <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+              <pre><code>{
+  <span class="attr">id</span>: <span class="str">'dark-ocean'</span>,
+  <span class="attr">name</span>: { <span class="attr">en</span>: <span class="str">'Deep Ocean'</span>, <span class="attr">de</span>: <span class="str">'Tiefsee'</span> },
+  <span class="attr">description</span>: {
+    <span class="attr">en</span>: <span class="str">'Oceanic blues with teal accents'</span>,
+    <span class="attr">de</span>: <span class="str">'Ozeanische Blaut&ouml;ne mit T&uuml;rkis'</span>
+  },
+  <span class="attr">category</span>: <span class="str">'dark'</span>,
+  <span class="attr">vars</span>: {
+    <span class="str">'--pn-bg'</span>:            <span class="str">'#040d1a'</span>,
+    <span class="str">'--pn-surface'</span>:       <span class="str">'#0a1628'</span>,
+    <span class="str">'--pn-surface-2'</span>:     <span class="str">'#0f2035'</span>,
+    <span class="str">'--pn-surface-3'</span>:     <span class="str">'#152a42'</span>,
+    <span class="str">'--pn-border'</span>:        <span class="str">'rgba(0,200,200,0.08)'</span>,
+    <span class="str">'--pn-border-hover'</span>:  <span class="str">'rgba(0,200,200,0.16)'</span>,
+    <span class="str">'--pn-text'</span>:          <span class="str">'#d0e8f0'</span>,
+    <span class="str">'--pn-text-dim'</span>:      <span class="str">'rgba(208,232,240,0.6)'</span>,
+    <span class="str">'--pn-text-muted'</span>:    <span class="str">'rgba(208,232,240,0.35)'</span>,
+    <span class="str">'--pn-accent'</span>:        <span class="str">'#00c8c8'</span>,
+    <span class="str">'--pn-accent-bright'</span>: <span class="str">'#33e8e8'</span>,
+    <span class="str">'--pn-accent-dim'</span>:    <span class="str">'rgba(0,200,200,0.14)'</span>,
+    <span class="str">'--pn-accent-glow'</span>:   <span class="str">'rgba(0,200,200,0.25)'</span>,
+    <span class="str">'--pn-accent-text'</span>:   <span class="str">'#040d1a'</span>,
+    <span class="str">'--pn-secondary'</span>:     <span class="str">'#6488ff'</span>,
+    <span class="str">'--pn-secondary-dim'</span>: <span class="str">'rgba(100,136,255,0.12)'</span>,
+    <span class="str">'--pn-green'</span>:         <span class="str">'#00d68f'</span>,
+    <span class="str">'--pn-yellow'</span>:        <span class="str">'#ffc107'</span>,
+    <span class="str">'--pn-red'</span>:           <span class="str">'#ff4466'</span>,
+    <span class="str">'--pn-shadow'</span>:        <span class="str">'rgba(0,0,0,0.5)'</span>,
+    <span class="str">'--pn-radius'</span>:        <span class="str">'8px'</span>
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Design Guidelines</h4>
+            <ul>
+              <li><strong>Contrast:</strong> <code>--pn-text</code> must have &ge;4.5:1 contrast against <code>--pn-bg</code> (WCAG AA)</li>
+              <li><strong>Surface hierarchy:</strong> Dark themes get progressively lighter (<code>bg &lt; surface &lt; surface-2 &lt; surface-3</code>), light themes the opposite</li>
+              <li><strong>Accent text:</strong> <code>--pn-accent-text</code> must be readable on <code>--pn-accent</code> backgrounds</li>
+              <li><strong>Dim variants:</strong> Use <code>~60%</code> opacity for <code>-dim</code>, <code>~35%</code> for <code>-muted</code>, <code>~22%</code> for <code>-glow</code></li>
+              <li><strong>Test:</strong> Dark themes in darkness, light themes in daylight</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 id="c-color-derivation">Understanding Color Derivation</h2>
+
+        <p>When a user changes a primary color in the editor, Pantinal auto-derives related variables:</p>
+
+        <div class="table-wrap">
+          <table>
+            <tr><th>Variant</th><th>Derivation</th><th>Example</th></tr>
+            <tr><td><code>-bright</code></td><td>+30 to each RGB channel</td><td><code>#d4915e</code> &rarr; <code>#e8a86e</code></td></tr>
+            <tr><td><code>-dim</code></td><td>60% opacity</td><td><code>rgba(212,145,94,0.6)</code></td></tr>
+            <tr><td><code>-muted</code></td><td>35% opacity</td><td><code>rgba(212,145,94,0.35)</code></td></tr>
+            <tr><td><code>-glow</code></td><td>22% opacity</td><td><code>rgba(212,145,94,0.22)</code></td></tr>
+            <tr><td><code>-text</code> (accent)</td><td>Luminance check &rarr; dark or white</td><td>Dark bg on bright accent</td></tr>
+          </table>
+        </div>
+
+        <p>The derivation logic is in the <code>_deriveColors()</code> method. The luminance formula used:</p>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="cm">// Relative luminance (W3C)</span>
+<span class="kw">const</span> luminance = <span class="num">0.299</span> * r + <span class="num">0.587</span> * g + <span class="num">0.114</span> * b;
+<span class="cm">// If luminance > 128 -&gt; dark text; else -&gt; light text</span></code></pre>
+        </div>
+
+        <h2 id="c-extending">Extending the Library</h2>
+
+        <h3>Adding a New Export Format</h3>
+        <p>To add e.g. SCSS export, add a method to the Pantinal prototype:</p>
+
+        <div class="code-block">
+          <div class="code-block-header"><span>JavaScript</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code><span class="fn">Pantinal</span>.prototype.<span class="fn">exportSCSS</span> = <span class="kw">function</span>() {
+  <span class="kw">const</span> theme = <span class="kw">this</span>.<span class="fn">getTheme</span>();
+  <span class="kw">let</span> scss = <span class="str">'// Pantinal Theme: '</span> + theme.name + <span class="str">'\n'</span>;
+  <span class="kw">for</span> (<span class="kw">const</span> [key, val] <span class="kw">of</span> <span class="kw">Object</span>.<span class="fn">entries</span>(theme.vars)) {
+    <span class="cm">// Convert --pn-bg to $pn-bg</span>
+    <span class="kw">const</span> scssVar = <span class="str">'$'</span> + key.<span class="fn">replace</span>(<span class="str">'--'</span>, <span class="str">''</span>);
+    scss += scssVar + <span class="str">': '</span> + val + <span class="str">';\n'</span>;
+  }
+  <span class="kw">return</span> scss;
+};</code></pre>
+        </div>
+
+        <h3>Adding a New Editor Tab</h3>
+        <p>The tab system in <code>_buildUI()</code> uses a simple show/hide pattern. Add your tab button and panel to the existing structure. Look for <code>.pn-tabs</code> in the build code.</p>
+
+        <h3>Custom Shuttle Option Rendering</h3>
+        <p>Override <code>_createShuttleOption()</code> to change how theme options look in the dropdown. The current implementation creates a mini-preview with bg/surface/text/accent layers.</p>
+
+        <h2 id="c-accessibility">Accessibility Checklist</h2>
+
+        <p>Pantinal follows these a11y standards:</p>
+        <ul>
+          <li><code>aria-expanded</code>, <code>aria-haspopup="listbox"</code> on shuttle trigger</li>
+          <li><code>role="listbox"</code>, <code>aria-selected</code> on options</li>
+          <li>Escape key closes the shuttle</li>
+          <li>Tab navigation through interactive elements</li>
+          <li>Color picker has hex text input as fallback</li>
+          <li>Semantic HTML (<code>&lt;button&gt;</code>, <code>&lt;textarea&gt;</code>, native form elements)</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">When adding features</div>
+          Always ensure new interactive elements have proper ARIA attributes and keyboard support. Test with screen readers (NVDA, VoiceOver) if possible.
+        </div>
+
+        <h2 id="c-pr">Pull Request Guidelines</h2>
+
+        <ul>
+          <li>Keep it zero-dependency &mdash; no external libraries</li>
+          <li>All CSS classes must use the <code>.pn-</code> prefix</li>
+          <li>Support both the global script tag and ES Module import</li>
+          <li>Add i18n strings for both <code>en</code> and <code>de</code> for any new UI text</li>
+          <li>Test across themes: ensure your changes look right on dark AND light themes</li>
+          <li>Keep the bundle size small &mdash; Pantinal ships everything in one file</li>
+          <li>Write clear commit messages</li>
+        </ul>
+
+        <h2 id="c-roadmap">Roadmap &amp; Ideas</h2>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4>Online Theme Editor</h4>
+            <p>A standalone web page where anyone can create, preview, and download custom themes.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Community Gallery</h4>
+            <p>Database-backed gallery at <code>pantinal.ki-rasselbande.de/gallerie</code> for sharing themes.</p>
+          </div>
+          <div class="feature-card">
+            <h4>SCSS/Tailwind Export</h4>
+            <p>Export themes as SCSS variables or Tailwind config objects.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Keyboard Navigation</h4>
+            <p>Full arrow-key navigation in the shuttle dropdown.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Theme Import</h4>
+            <p>Paste CSS or JSON to import a theme directly into the editor.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Animation Presets</h4>
+            <p>Configurable transition animations when switching themes.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Have an idea?</div>
+          Open an issue on <a href="https://github.com/stlas/pantinal/issues">GitHub</a> or submit a PR. Pantinal is community-driven &mdash; every contribution counts!
+        </div>
+
+      </div> <!-- end panel-contributor -->
+
+    </main>
+  </div>
+
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer style="text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.85rem;">
+    <a href="../" class="logo" style="display:inline-flex; margin-bottom:0.5rem; text-decoration:none;">
+      <img src="../assets/logo.svg" alt="Pantinal" width="24" height="24">
+      Pantinal
+    </a>
+    <p>Made with care by SANDY &amp; the RASSELBANDE &middot; MIT License</p>
+  </footer>
+
+
+  <!-- ========================================================
+       JAVASCRIPT
+       ======================================================== -->
+  <script>
+    // -------------------------------------------------------
+    // Tab Switching
+    // -------------------------------------------------------
+    var tabs = document.querySelectorAll('.audience-tab');
+    var panels = document.querySelectorAll('.doc-panel');
+
+    var sidebarNavs = {
+      beginner: [
+        { label: 'What is Pantinal?', href: '#b-what' },
+        { label: 'Setup in 3 Steps', href: '#b-setup' },
+        { label: 'CSS Variables', href: '#b-variables' },
+        { label: 'Theme Shuttle', href: '#b-shuttle' },
+        { label: 'Built-in Themes', href: '#b-themes' },
+        { label: 'Beginner Tips', href: '#b-tips' }
+      ],
+      developer: [
+        { label: 'Installation', href: '#d-install' },
+        { label: 'Constructor', href: '#d-constructor' },
+        { label: 'Public Methods', href: '#d-methods' },
+        { label: 'Static Properties', href: '#d-statics' },
+        { label: 'All 21 CSS Variables', href: '#d-variables' },
+        { label: 'Framework Integration', href: '#d-integrations' },
+        { label: 'i18n', href: '#d-i18n' },
+        { label: 'Events & Callbacks', href: '#d-events' },
+        { label: 'Advanced Patterns', href: '#d-advanced' },
+        { label: 'Troubleshooting', href: '#d-troubleshoot' }
+      ],
+      contributor: [
+        { label: 'Dev Environment', href: '#c-setup' },
+        { label: 'Architecture', href: '#c-architecture' },
+        { label: 'Creating Themes', href: '#c-theme' },
+        { label: 'Color Derivation', href: '#c-color-derivation' },
+        { label: 'Extending', href: '#c-extending' },
+        { label: 'Accessibility', href: '#c-accessibility' },
+        { label: 'PR Guidelines', href: '#c-pr' },
+        { label: 'Roadmap', href: '#c-roadmap' }
+      ]
+    };
+
+    function switchTab(tabId) {
+      tabs.forEach(function(t) {
+        t.classList.toggle('active', t.dataset.tab === tabId);
+        t.setAttribute('aria-selected', t.dataset.tab === tabId);
+      });
+      panels.forEach(function(p) {
+        p.classList.toggle('active', p.id === 'panel-' + tabId);
+      });
+      updateSidebar(tabId);
+      window.scrollTo(0, 0);
+    }
+
+    function updateSidebar(tabId) {
+      var sb = document.getElementById('sidebar');
+      var navItems = sidebarNavs[tabId] || [];
+      var labels = { beginner: 'Getting Started', developer: 'Developer Guide', contributor: 'Contributing' };
+      var html = '<div class="sidebar-section">';
+      html += '<div class="sidebar-label">' + (labels[tabId] || '') + '</div>';
+      html += '<ul class="sidebar-links">';
+      navItems.forEach(function(item) {
+        html += '<li><a href="' + item.href + '">' + item.label + '</a></li>';
+      });
+      html += '</ul></div>';
+      sb.innerHTML = html;
+    }
+
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        switchTab(this.dataset.tab);
+      });
+    });
+
+    // Init sidebar
+    updateSidebar('beginner');
+
+    // Handle direct URL hash
+    (function() {
+      var hash = window.location.hash;
+      if (hash) {
+        if (hash.startsWith('#d-')) switchTab('developer');
+        else if (hash.startsWith('#c-')) switchTab('contributor');
+        else if (hash.startsWith('#b-')) switchTab('beginner');
+      }
+    })();
+
+    // -------------------------------------------------------
+    // Copy to Clipboard
+    // -------------------------------------------------------
+    function copyCode(btn) {
+      var pre = btn.closest('.code-block').querySelector('pre');
+      var text = pre.textContent || pre.innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function() {
+          showCopied(btn);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopied(btn);
+      }
+    }
+
+    function showCopied(btn) {
+      var orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+
+    // -------------------------------------------------------
+    // Active sidebar link on scroll
+    // -------------------------------------------------------
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          document.querySelectorAll('.sidebar-links a').forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-80px 0px -60% 0px' });
+
+    document.querySelectorAll('h2[id], h3[id]').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

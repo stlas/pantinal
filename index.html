@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-copper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantinal - Universal CSS Theme Editor</title>
+  <meta name="description" content="Pantinal: A zero-dependency, vanilla JS/CSS theme editor with live Theme Shuttle previews. Open source, MIT licensed.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- =========================================================
+       PANTINAL - Universal CSS Theme Editor
+       Demo & Documentation Landing Page
+
+       Made with care by SANDY & the RASSELBANDE
+       MIT License | https://github.com/stlas/pantinal
+
+       Zero dependencies. Pure vanilla JS/CSS.
+       ========================================================= -->
+
+  <style>
+    /* ==========================================================
+       CSS CUSTOM PROPERTIES - THEME SYSTEM
+       Each theme defines its own palette via CSS variables.
+       The page itself is themed by Pantinal (meta!).
+       ========================================================== */
+
+    :root {
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, Monaco, 'Courier New', monospace;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --space-4xl: 6rem;
+
+      /* Border radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+      --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Layout */
+      --max-width: 1140px;
+      --header-height: 60px;
+    }
+
+    /* ----------------------------------------------------------
+       THEME: dark-copper (Default)
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="dark-copper"] {
+      /* Pantinal core variables */
+      --pn-bg: #08080f;
+      --pn-surface: #101018;
+      --pn-surface-2: #161622;
+      --pn-surface-3: #1e1e2e;
+      --pn-border: rgba(255,255,255,0.07);
+      --pn-border-hover: rgba(255,255,255,0.14);
+      --pn-text: #ececf4;
+      --pn-text-dim: rgba(255,255,255,0.62);
+      --pn-text-muted: rgba(255,255,255,0.38);
+      --pn-accent: #d4915e;
+      --pn-accent-bright: #e8a86e;
+      --pn-accent-dim: rgba(212,145,94,0.14);
+      --pn-accent-glow: rgba(212,145,94,0.25);
+      --pn-accent-text: #08080f;
+      --pn-secondary: #818cf8;
+      --pn-secondary-dim: rgba(129,140,248,0.12);
+      --pn-green: #22c55e;
+      --pn-yellow: #eab308;
+      --pn-red: #ef4444;
+      --pn-shadow: rgba(0,0,0,0.4);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: dark-indigo
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="dark-indigo"] {
+      /* Pantinal core variables */
+      --pn-bg: #07070e;
+      --pn-surface: #0e0e1a;
+      --pn-surface-2: #151525;
+      --pn-surface-3: #1b1b30;
+      --pn-border: rgba(130,140,255,0.09);
+      --pn-border-hover: rgba(130,140,255,0.17);
+      --pn-text: #e8e8f8;
+      --pn-text-dim: rgba(228,228,244,0.65);
+      --pn-text-muted: rgba(228,228,244,0.4);
+      --pn-accent: #818cf8;
+      --pn-accent-bright: #a5b4fc;
+      --pn-accent-dim: rgba(129,140,248,0.14);
+      --pn-accent-glow: rgba(129,140,248,0.2);
+      --pn-accent-text: #07070e;
+      --pn-secondary: #c084fc;
+      --pn-secondary-dim: rgba(192,132,252,0.12);
+      --pn-green: #34d399;
+      --pn-yellow: #fbbf24;
+      --pn-red: #f87171;
+      --pn-shadow: rgba(0,0,0,0.5);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: dark-emerald
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="dark-emerald"] {
+      /* Pantinal core variables */
+      --pn-bg: #060e0a;
+      --pn-surface: #0c1610;
+      --pn-surface-2: #121e17;
+      --pn-surface-3: #19271e;
+      --pn-border: rgba(100,220,160,0.09);
+      --pn-border-hover: rgba(100,220,160,0.16);
+      --pn-text: #e6f4ec;
+      --pn-text-dim: rgba(226,240,232,0.65);
+      --pn-text-muted: rgba(226,240,232,0.4);
+      --pn-accent: #34d399;
+      --pn-accent-bright: #6ee7b7;
+      --pn-accent-dim: rgba(52,211,153,0.14);
+      --pn-accent-glow: rgba(52,211,153,0.2);
+      --pn-accent-text: #060e0a;
+      --pn-secondary: #2dd4bf;
+      --pn-secondary-dim: rgba(45,212,191,0.12);
+      --pn-green: #4ade80;
+      --pn-yellow: #fbbf24;
+      --pn-red: #fb7185;
+      --pn-shadow: rgba(0,0,0,0.5);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: dark-rose
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="dark-rose"] {
+      /* Pantinal core variables */
+      --pn-bg: #0c0810;
+      --pn-surface: #140e1a;
+      --pn-surface-2: #1c1424;
+      --pn-surface-3: #241c2e;
+      --pn-border: rgba(220,140,180,0.09);
+      --pn-border-hover: rgba(220,140,180,0.17);
+      --pn-text: #f4ecf2;
+      --pn-text-dim: rgba(240,232,238,0.65);
+      --pn-text-muted: rgba(240,232,238,0.4);
+      --pn-accent: #f472b6;
+      --pn-accent-bright: #f9a8d4;
+      --pn-accent-dim: rgba(244,114,182,0.14);
+      --pn-accent-glow: rgba(244,114,182,0.2);
+      --pn-accent-text: #0c0810;
+      --pn-secondary: #c084fc;
+      --pn-secondary-dim: rgba(192,132,252,0.12);
+      --pn-green: #4ade80;
+      --pn-yellow: #fbbf24;
+      --pn-red: #fb7185;
+      --pn-shadow: rgba(0,0,0,0.5);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: glass (Glassmorphism)
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="glass"] {
+      /* Pantinal core variables */
+      --pn-bg: rgba(12,12,20,0.85);
+      --pn-bg-solid: #0c0c14;
+      --pn-surface: rgba(255,255,255,0.04);
+      --pn-surface-2: rgba(255,255,255,0.07);
+      --pn-surface-3: rgba(255,255,255,0.1);
+      --pn-border: rgba(255,255,255,0.1);
+      --pn-border-hover: rgba(255,255,255,0.18);
+      --pn-text: #f0f0f8;
+      --pn-text-dim: rgba(255,255,255,0.68);
+      --pn-text-muted: rgba(255,255,255,0.42);
+      --pn-accent: #d4915e;
+      --pn-accent-bright: #e8a86e;
+      --pn-accent-dim: rgba(212,145,94,0.18);
+      --pn-accent-glow: rgba(212,145,94,0.3);
+      --pn-accent-text: #08080f;
+      --pn-secondary: #a78bfa;
+      --pn-secondary-dim: rgba(167,139,250,0.15);
+      --pn-green: #34d399;
+      --pn-yellow: #fbbf24;
+      --pn-red: #fb7185;
+      --pn-shadow: rgba(0,0,0,0.3);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg-solid);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg-solid) 0%, #1a1a28 50%, var(--pn-bg-solid) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.07));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: light-clean
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="light-clean"] {
+      /* Pantinal core variables */
+      --pn-bg: #f4f4f8;
+      --pn-surface: #ffffff;
+      --pn-surface-2: #ededf3;
+      --pn-surface-3: #e2e2ec;
+      --pn-border: rgba(0,0,0,0.07);
+      --pn-border-hover: rgba(0,0,0,0.14);
+      --pn-text: #1c1c2e;
+      --pn-text-dim: rgba(28,28,46,0.58);
+      --pn-text-muted: rgba(28,28,46,0.32);
+      --pn-accent: #b87333;
+      --pn-accent-bright: #d4915e;
+      --pn-accent-dim: rgba(184,115,51,0.1);
+      --pn-accent-glow: rgba(184,115,51,0.15);
+      --pn-accent-text: #ffffff;
+      --pn-secondary: #4f46e5;
+      --pn-secondary-dim: rgba(79,70,229,0.08);
+      --pn-green: #16a34a;
+      --pn-yellow: #ca8a04;
+      --pn-red: #dc2626;
+      --pn-shadow: rgba(0,0,0,0.06);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: light-arctic
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="light-arctic"] {
+      /* Pantinal core variables */
+      --pn-bg: #f0f4f8;
+      --pn-surface: #f8fafc;
+      --pn-surface-2: #e8eef4;
+      --pn-surface-3: #dce4ee;
+      --pn-border: rgba(30,60,110,0.08);
+      --pn-border-hover: rgba(30,60,110,0.15);
+      --pn-text: #0f172a;
+      --pn-text-dim: rgba(15,23,42,0.55);
+      --pn-text-muted: rgba(15,23,42,0.32);
+      --pn-accent: #3b82f6;
+      --pn-accent-bright: #60a5fa;
+      --pn-accent-dim: rgba(59,130,246,0.1);
+      --pn-accent-glow: rgba(59,130,246,0.15);
+      --pn-accent-text: #ffffff;
+      --pn-secondary: #6366f1;
+      --pn-secondary-dim: rgba(99,102,241,0.08);
+      --pn-green: #059669;
+      --pn-yellow: #d97706;
+      --pn-red: #dc2626;
+      --pn-shadow: rgba(0,0,0,0.06);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ----------------------------------------------------------
+       THEME: light-sand
+       Pantinal Core Theme
+       ---------------------------------------------------------- */
+    [data-theme="light-sand"] {
+      /* Pantinal core variables */
+      --pn-bg: #f8f4ef;
+      --pn-surface: #faf8f5;
+      --pn-surface-2: #f0ebe3;
+      --pn-surface-3: #e6ddd2;
+      --pn-border: rgba(120,80,30,0.08);
+      --pn-border-hover: rgba(120,80,30,0.15);
+      --pn-text: #2c2416;
+      --pn-text-dim: rgba(44,36,22,0.58);
+      --pn-text-muted: rgba(44,36,22,0.32);
+      --pn-accent: #b87333;
+      --pn-accent-bright: #d4915e;
+      --pn-accent-dim: rgba(184,115,51,0.1);
+      --pn-accent-glow: rgba(184,115,51,0.15);
+      --pn-accent-text: #ffffff;
+      --pn-secondary: #92400e;
+      --pn-secondary-dim: rgba(146,64,14,0.08);
+      --pn-green: #16a34a;
+      --pn-yellow: #ca8a04;
+      --pn-red: #dc2626;
+      --pn-shadow: rgba(0,0,0,0.06);
+      --pn-radius: 8px;
+
+      /* Demo page mapping (derived from core vars) */
+      --bg-primary: var(--pn-bg);
+      --bg-secondary: var(--pn-surface);
+      --bg-tertiary: var(--pn-surface-2);
+      --bg-card: var(--pn-surface);
+      --bg-code: var(--pn-surface-3);
+      --bg-hover: var(--pn-surface-2);
+      --bg-input: var(--pn-surface);
+      --text-primary: var(--pn-text);
+      --text-secondary: var(--pn-text-dim);
+      --text-muted: var(--pn-text-muted);
+      --text-inverse: var(--pn-accent-text);
+      --accent-primary: var(--pn-accent);
+      --accent-secondary: var(--pn-accent-bright);
+      --accent-hover: var(--pn-accent-bright);
+      --accent-glow: var(--pn-accent-glow);
+      --border-primary: var(--pn-border);
+      --border-subtle: var(--pn-border);
+      --border-accent: var(--pn-accent);
+      --shadow-sm: 0 1px 3px var(--pn-shadow);
+      --shadow-md: 0 4px 12px var(--pn-shadow);
+      --shadow-lg: 0 8px 32px var(--pn-shadow);
+      --shadow-glow: 0 0 20px var(--pn-accent-glow);
+      --gradient-hero: linear-gradient(135deg, var(--pn-bg) 0%, var(--pn-surface) 50%, var(--pn-bg) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--pn-accent), var(--pn-accent-bright));
+      --gradient-card: linear-gradient(145deg, var(--pn-surface), var(--pn-surface-2));
+      --success: var(--pn-green);
+      --warning: var(--pn-yellow);
+      --error: var(--pn-red);
+      --info: var(--pn-secondary);
+    }
+
+    /* ==========================================================
+       GLOBAL RESET & BASE
+       ========================================================== */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-slow), color var(--transition-slow);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==========================================================
+       SCROLLBAR
+       ========================================================== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-primary);
+      border-radius: var(--radius-full);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* ==========================================================
+       LAYOUT
+       ========================================================== */
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    section {
+      padding: var(--space-4xl) 0;
+    }
+
+    /* ==========================================================
+       TYPOGRAPHY
+       ========================================================== */
+
+    h1, h2, h3, h4 {
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+    h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+
+    p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto var(--space-3xl);
+      font-size: 1.05rem;
+    }
+
+    .accent-text {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ==========================================================
+       HEADER / NAV
+       ========================================================== */
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+      transition: background var(--transition-base), border-color var(--transition-base);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .lang-toggle button.active {
+      background: var(--accent-primary);
+      color: var(--text-inverse);
+    }
+
+    .lang-toggle button:hover:not(.active) {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+
+    /* ==========================================================
+       HERO SECTION
+       ========================================================== */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--gradient-hero);
+      padding-top: var(--header-height);
+    }
+
+    /* Animated background orbs */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: orbFloat 12s ease-in-out infinite;
+    }
+
+    .hero-orb--1 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent-primary);
+      top: -10%;
+      right: -5%;
+      animation-delay: 0s;
+      opacity: 0.15;
+    }
+
+    .hero-orb--2 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent-secondary);
+      bottom: -10%;
+      left: -5%;
+      animation-delay: -4s;
+      opacity: 0.12;
+    }
+
+    .hero-orb--3 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-hover);
+      top: 40%;
+      left: 30%;
+      animation-delay: -8s;
+      opacity: 0.08;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Animated gradient bar */
+    .hero-gradient-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,
+        #d4915c, #58a6ff, #5cb85c, #a070d0,
+        #d45040, #c89030, #7c8aaa, #d4915c
+      );
+      background-size: 400% 100%;
+      animation: gradientShift 8s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 780px;
+      padding: var(--space-xl);
+    }
+
+    .hero-logo {
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 0 40px rgba(212, 145, 94, 0.3), 0 8px 32px rgba(0, 0, 0, 0.4);
+      transition: transform var(--transition-slow);
+    }
+
+    .hero-logo img:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-xl);
+      font-weight: 500;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      margin-bottom: var(--space-lg);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2xl);
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    /* Animated theme palette strip */
+    .hero-palette {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .hero-palette-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      cursor: pointer;
+      position: relative;
+      animation: swatchPulse 3s ease-in-out infinite;
+    }
+
+    .hero-palette-swatch:hover {
+      transform: scale(1.3) translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-palette-swatch:nth-child(1) { background: #d4915e; animation-delay: 0s; }
+    .hero-palette-swatch:nth-child(2) { background: #818cf8; animation-delay: 0.15s; }
+    .hero-palette-swatch:nth-child(3) { background: #34d399; animation-delay: 0.3s; }
+    .hero-palette-swatch:nth-child(4) { background: #f472b6; animation-delay: 0.45s; }
+    .hero-palette-swatch:nth-child(5) { background: #d4915e; animation-delay: 0.6s; }
+    .hero-palette-swatch:nth-child(6) { background: #b87333; animation-delay: 0.75s; }
+    .hero-palette-swatch:nth-child(7) { background: #3b82f6; animation-delay: 0.9s; }
+    .hero-palette-swatch:nth-child(8) { background: #b87333; animation-delay: 1.05s; }
+
+    @keyframes swatchPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 12px 28px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+      color: var(--text-primary);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ==========================================================
+       LIVE DEMO SECTION
+       ========================================================== */
+
+    .demo-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .demo-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: var(--space-xl) var(--space-2xl);
+      align-items: start;
+    }
+
+    .demo-wrapper > .shuttle-container {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .demo-wrapper > .sample-ui {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .demo-sidebar {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: sticky;
+      top: var(--space-xl);
+    }
+
+    .gallery-heading {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* --- Dual Shuttle Layout --- */
+    .shuttle-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      position: relative;
+      z-index: 50;
+    }
+
+    .shuttle-variant-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shuttle-variant-label .variant-badge {
+      font-size: 0.6rem;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--accent-glow);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      .shuttle-duo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Theme Shuttle (inline fallback) --- */
+    .shuttle-container {
+      margin-bottom: var(--space-2xl);
+      position: relative;
+      z-index: 50;
+    }
+
+    .shuttle-duo .shuttle-container {
+      margin-bottom: 0;
+      position: relative;
+      z-index: 50;
+      overflow: visible;
+    }
+
+    .shuttle-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .theme-shuttle {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .shuttle-current {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+
+    .shuttle-current:hover {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .shuttle-preview {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .shuttle-preview-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 2px;
+    }
+
+    .shuttle-name {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .shuttle-arrow {
+      color: var(--text-muted);
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .shuttle-arrow.open {
+      transform: rotate(180deg);
+    }
+
+    .shuttle-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+      max-height: 400px;
+      display: none;
+      z-index: 1000;
+    }
+
+    .shuttle-dropdown.open {
+      display: block;
+      animation: dropIn 200ms ease-out;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .shuttle-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .shuttle-option:last-child {
+      border-bottom: none;
+    }
+
+    .shuttle-option:hover {
+      background: var(--bg-hover);
+    }
+
+    .shuttle-option.active {
+      background: var(--accent-glow);
+    }
+
+    .shuttle-option .shuttle-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* --- Elegant Shuttle Variant (Mini-Preview) --- */
+    .shuttle-option-rich {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .shuttle-option-rich:last-child {
+      border-bottom: none;
+    }
+
+    .shuttle-option-rich:hover {
+      background: var(--bg-hover);
+    }
+
+    .shuttle-option-rich.active {
+      background: var(--accent-glow);
+    }
+
+    .mini-preview {
+      width: 52px;
+      height: 34px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-preview-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .mini-preview-surface {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      right: 5px;
+      bottom: 5px;
+      border-radius: 3px;
+    }
+
+    .mini-preview-text {
+      position: absolute;
+      top: 9px;
+      left: 8px;
+      width: 20px;
+      height: 2px;
+      border-radius: 1px;
+      opacity: 0.6;
+    }
+
+    .mini-preview-accent {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .shuttle-option-rich .shuttle-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shuttle-option-rich .shuttle-info-name {
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shuttle-option-rich .shuttle-info-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .shuttle-check {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent-primary);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .shuttle-option-rich.active .shuttle-check {
+      opacity: 1;
+    }
+
+    /* --- Theme Gallery Grid --- */
+    .theme-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .theme-gallery-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+
+    .theme-gallery-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .theme-gallery-card.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .theme-gallery-card .tg-preview {
+      height: 60px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .theme-gallery-card .tg-preview-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .theme-gallery-card .tg-preview-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      width: 100%;
+    }
+
+    .theme-gallery-card .tg-preview-surface {
+      width: 50%;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4px 8px;
+      gap: 3px;
+    }
+
+    .theme-gallery-card .tg-preview-line {
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .theme-gallery-card .tg-preview-accent-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-gallery-card .tg-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .theme-gallery-card .tg-category {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .demo-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .demo-wrapper > .shuttle-container,
+      .demo-wrapper > .sample-ui,
+      .demo-sidebar {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .demo-sidebar {
+        position: static;
+        order: -1;
+      }
+      .theme-gallery {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .theme-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* --- Sample UI Card --- */
+    .sample-ui {
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: all var(--transition-slow);
+    }
+
+    .sample-ui-header {
+      padding: var(--space-lg) var(--space-xl);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sample-ui-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .sample-ui-title svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-primary);
+    }
+
+    .sample-ui-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .sample-ui-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .sample-ui-body {
+      padding: var(--space-xl);
+    }
+
+    .sample-ui-profile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sample-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sample-user-info h4 {
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .sample-user-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .sample-settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sample-setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) 0;
+    }
+
+    .sample-setting-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sample-setting-label strong {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sample-setting-label span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: all var(--transition-fast);
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .toggle input:checked + .toggle-track::after {
+      transform: translateX(20px);
+      background: #fff;
+    }
+
+    .sample-ui-footer {
+      padding: var(--space-md) var(--space-xl);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sample-stats {
+      display: flex;
+      gap: var(--space-xl);
+    }
+
+    .sample-stat {
+      text-align: center;
+    }
+
+    .sample-stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .sample-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sample-btn {
+      padding: 8px 20px;
+      background: var(--gradient-accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .sample-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================
+       FEATURES SECTION
+       ========================================================== */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .feature-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      transition: all var(--transition-base);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: var(--accent-primary);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .feature-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent-primary);
+    }
+
+    .feature-card h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================
+       HOW IT WORKS SECTION
+       ========================================================== */
+
+    .how-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-2xl);
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .step h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .step p {
+      font-size: 0.92rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ==========================================================
+       CODE BLOCKS
+       ========================================================== */
+
+    .code-block {
+      background: var(--bg-code);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-primary);
+    }
+
+    .code-block-lang {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .code-block-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .code-block-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    .code-block-dot:nth-child(1) { background: var(--error); }
+    .code-block-dot:nth-child(2) { background: var(--warning); }
+    .code-block-dot:nth-child(3) { background: var(--success); }
+
+    .code-block pre {
+      padding: var(--space-lg);
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .code-block code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* Syntax highlighting (pure CSS) */
+    .syn-tag { color: var(--error); }
+    .syn-attr { color: var(--accent-primary); }
+    .syn-str { color: var(--success); }
+    .syn-kw { color: var(--accent-primary); }
+    .syn-fn { color: var(--warning); }
+    .syn-const { color: var(--info); }
+    .syn-comment { color: var(--text-muted); font-style: italic; }
+    .syn-punct { color: var(--text-muted); }
+    .syn-obj { color: var(--text-secondary); }
+    .syn-num { color: var(--accent-hover); }
+
+    /* ==========================================================
+       QUICKSTART SECTION
+       ========================================================== */
+
+    .quickstart-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .quickstart-step {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .quickstart-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .quickstart-step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .quickstart-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--accent-primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--space-3xl) 0 var(--space-xl);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-credit {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-gradient {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent, var(--accent-primary), transparent
+      );
+      margin-bottom: var(--space-xl);
+      opacity: 0.3;
+    }
+
+    /* ==========================================================
+       ANIMATIONS & SCROLL REVEAL
+       ========================================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================
+       RESPONSIVE
+       ========================================================== */
+
+    @media (max-width: 768px) {
+      section {
+        padding: var(--space-3xl) 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--header-height) + var(--space-3xl));
+        padding-bottom: var(--space-3xl);
+      }
+
+      .hero-palette-swatch {
+        width: 22px;
+        height: 22px;
+      }
+
+      .sample-ui-profile {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .sample-ui-footer {
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      .sample-stats {
+        width: 100%;
+        justify-content: space-around;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 var(--space-md);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        justify-content: center;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       HEADER / NAVIGATION
+       ======================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="assets/logo.svg" alt="Pantinal Logo" width="32" height="32">
+        </div>
+        Pantinal
+      </div>
+
+      <div class="header-actions">
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#demo" data-i18n="nav.demo">Demo</a></li>
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a></li>
+            <li><a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="lang-de" onclick="setLang('de')">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       HERO SECTION
+       ======================================================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb--1"></div>
+      <div class="hero-orb hero-orb--2"></div>
+      <div class="hero-orb hero-orb--3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span data-i18n="hero.badge">Open Source &middot; Zero Dependencies &middot; MIT License</span>
+      </div>
+
+      <div class="hero-logo">
+        <img src="assets/logo.svg" alt="Pantinal" width="80" height="80">
+      </div>
+      <h1>
+        <span class="accent-text">Pantinal</span>
+      </h1>
+
+      <p class="hero-tagline" data-i18n="hero.tagline">
+        A universal CSS theme editor with a live Theme Shuttle.
+        Switch themes visually. See every color before you commit.
+      </p>
+
+      <!-- Animated palette swatches -->
+      <div class="hero-palette" aria-label="Theme color swatches">
+        <div class="hero-palette-swatch" data-theme-target="dark-copper" title="Dark Copper"></div>
+        <div class="hero-palette-swatch" data-theme-target="dark-indigo" title="Dark Indigo"></div>
+        <div class="hero-palette-swatch" data-theme-target="dark-emerald" title="Dark Emerald"></div>
+        <div class="hero-palette-swatch" data-theme-target="dark-rose" title="Midnight Rose"></div>
+        <div class="hero-palette-swatch" data-theme-target="glass" title="Glassmorphism"></div>
+        <div class="hero-palette-swatch" data-theme-target="light-clean" title="Light Clean"></div>
+        <div class="hero-palette-swatch" data-theme-target="light-arctic" title="Light Arctic"></div>
+        <div class="hero-palette-swatch" data-theme-target="light-sand" title="Light Sand"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="hero.cta.demo">Try Live Demo</span>
+        </a>
+        <a href="#quickstart" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span data-i18n="hero.cta.start">Quick Start</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-gradient-bar"></div>
+  </section>
+
+  <!-- ========================================================
+       LIVE DEMO SECTION
+       ======================================================== -->
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="demo.title">Live Demo</h2>
+      <p class="section-subtitle reveal" data-i18n="demo.subtitle">
+        Use the Theme Shuttle to switch themes. Every option shows a live mini-preview of its palette. The entire page changes instantly.
+      </p>
+
+      <div class="demo-wrapper">
+        <!-- Dual Theme Shuttle Comparison -->
+        <div class="shuttle-duo reveal">
+
+          <!-- Variant A: Compact (Color Bars) -->
+          <div class="shuttle-container">
+            <div class="shuttle-variant-label">Compact <span class="variant-badge">A</span></div>
+            <div class="shuttle-label" data-i18n="demo.shuttle.label">Theme Shuttle</div>
+            <div class="theme-shuttle" id="theme-shuttle">
+              <div class="shuttle-current" id="shuttle-current" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
+                <div class="shuttle-preview" id="shuttle-current-preview">
+                  <!-- Filled by JS -->
+                </div>
+                <span class="shuttle-name" id="shuttle-current-name">Dark Copper</span>
+                <span class="shuttle-arrow" id="shuttle-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="shuttle-dropdown" id="shuttle-dropdown" role="listbox">
+                <div class="shuttle-option active" data-theme-id="dark-copper" role="option" aria-selected="true">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#08080f"></div>
+                    <div class="shuttle-preview-bar" style="background:#101018"></div>
+                    <div class="shuttle-preview-bar" style="background:#d4915e"></div>
+                    <div class="shuttle-preview-bar" style="background:#ececf4"></div>
+                    <div class="shuttle-preview-bar" style="background:#161622"></div>
+                  </div>
+                  <span class="shuttle-name">Dark Copper</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="dark-indigo" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#07070e"></div>
+                    <div class="shuttle-preview-bar" style="background:#0e0e1a"></div>
+                    <div class="shuttle-preview-bar" style="background:#818cf8"></div>
+                    <div class="shuttle-preview-bar" style="background:#e8e8f8"></div>
+                    <div class="shuttle-preview-bar" style="background:#151525"></div>
+                  </div>
+                  <span class="shuttle-name">Dark Indigo</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="dark-emerald" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#060e0a"></div>
+                    <div class="shuttle-preview-bar" style="background:#0c1610"></div>
+                    <div class="shuttle-preview-bar" style="background:#34d399"></div>
+                    <div class="shuttle-preview-bar" style="background:#e6f4ec"></div>
+                    <div class="shuttle-preview-bar" style="background:#121e17"></div>
+                  </div>
+                  <span class="shuttle-name">Dark Emerald</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="dark-rose" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#0c0810"></div>
+                    <div class="shuttle-preview-bar" style="background:#140e1a"></div>
+                    <div class="shuttle-preview-bar" style="background:#f472b6"></div>
+                    <div class="shuttle-preview-bar" style="background:#f4ecf2"></div>
+                    <div class="shuttle-preview-bar" style="background:#1c1424"></div>
+                  </div>
+                  <span class="shuttle-name">Midnight Rose</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="glass" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#0c0c14"></div>
+                    <div class="shuttle-preview-bar" style="background:#1a1a28"></div>
+                    <div class="shuttle-preview-bar" style="background:#d4915e"></div>
+                    <div class="shuttle-preview-bar" style="background:#f0f0f8"></div>
+                    <div class="shuttle-preview-bar" style="background:#222230"></div>
+                  </div>
+                  <span class="shuttle-name">Glassmorphism</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="light-clean" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#f4f4f8"></div>
+                    <div class="shuttle-preview-bar" style="background:#ffffff"></div>
+                    <div class="shuttle-preview-bar" style="background:#b87333"></div>
+                    <div class="shuttle-preview-bar" style="background:#1c1c2e"></div>
+                    <div class="shuttle-preview-bar" style="background:#ededf3"></div>
+                  </div>
+                  <span class="shuttle-name">Light Clean</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="light-arctic" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#f0f4f8"></div>
+                    <div class="shuttle-preview-bar" style="background:#f8fafc"></div>
+                    <div class="shuttle-preview-bar" style="background:#3b82f6"></div>
+                    <div class="shuttle-preview-bar" style="background:#0f172a"></div>
+                    <div class="shuttle-preview-bar" style="background:#e8eef4"></div>
+                  </div>
+                  <span class="shuttle-name">Light Arctic</span>
+                </div>
+                <div class="shuttle-option" data-theme-id="light-sand" role="option" aria-selected="false">
+                  <div class="shuttle-preview">
+                    <div class="shuttle-preview-bar" style="background:#f8f4ef"></div>
+                    <div class="shuttle-preview-bar" style="background:#faf8f5"></div>
+                    <div class="shuttle-preview-bar" style="background:#b87333"></div>
+                    <div class="shuttle-preview-bar" style="background:#2c2416"></div>
+                    <div class="shuttle-preview-bar" style="background:#f0ebe3"></div>
+                  </div>
+                  <span class="shuttle-name">Light Sand</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variant B: Preview (Mini UI Mockup) -->
+          <div class="shuttle-container">
+            <div class="shuttle-variant-label">Preview <span class="variant-badge">B</span></div>
+            <div class="shuttle-label">Theme Shuttle</div>
+            <div class="theme-shuttle" id="theme-shuttle-b">
+              <div class="shuttle-current" id="shuttle-current-b" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
+                <div class="mini-preview">
+                  <div class="mini-preview-bg" style="background:#08080f"></div>
+                  <div class="mini-preview-surface" style="background:#101018"></div>
+                  <div class="mini-preview-text" style="background:#ececf4"></div>
+                  <div class="mini-preview-accent" style="background:#d4915e"></div>
+                </div>
+                <span class="shuttle-name" id="shuttle-current-name-b">Dark Copper</span>
+                <span class="shuttle-arrow" id="shuttle-arrow-b">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="shuttle-dropdown" id="shuttle-dropdown-b" role="listbox">
+                <div class="shuttle-option-rich active" data-theme-id="dark-copper">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#08080f"></div>
+                    <div class="mini-preview-surface" style="background:#101018"></div>
+                    <div class="mini-preview-text" style="background:#ececf4"></div>
+                    <div class="mini-preview-accent" style="background:#d4915e"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Dark Copper</div>
+                    <div class="shuttle-info-desc">Warm copper tones on deep black</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="dark-indigo">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#07070e"></div>
+                    <div class="mini-preview-surface" style="background:#0e0e1a"></div>
+                    <div class="mini-preview-text" style="background:#e8e8f8"></div>
+                    <div class="mini-preview-accent" style="background:#818cf8"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Dark Indigo</div>
+                    <div class="shuttle-info-desc">Cool indigo and violet hues</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="dark-emerald">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#060e0a"></div>
+                    <div class="mini-preview-surface" style="background:#0c1610"></div>
+                    <div class="mini-preview-text" style="background:#e6f4ec"></div>
+                    <div class="mini-preview-accent" style="background:#34d399"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Dark Emerald</div>
+                    <div class="shuttle-info-desc">Nature-inspired green palette</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="dark-rose">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#0c0810"></div>
+                    <div class="mini-preview-surface" style="background:#140e1a"></div>
+                    <div class="mini-preview-text" style="background:#f4ecf2"></div>
+                    <div class="mini-preview-accent" style="background:#f472b6"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Midnight Rose</div>
+                    <div class="shuttle-info-desc">Elegant pink on midnight purple</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="glass">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#0c0c14"></div>
+                    <div class="mini-preview-surface" style="background:rgba(255,255,255,0.08)"></div>
+                    <div class="mini-preview-text" style="background:#f0f0f8"></div>
+                    <div class="mini-preview-accent" style="background:#d4915e"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Glassmorphism</div>
+                    <div class="shuttle-info-desc">Frosted glass with copper accent</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="light-clean">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#f4f4f8"></div>
+                    <div class="mini-preview-surface" style="background:#ffffff"></div>
+                    <div class="mini-preview-text" style="background:#1c1c2e"></div>
+                    <div class="mini-preview-accent" style="background:#b87333"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Light Clean</div>
+                    <div class="shuttle-info-desc">Classic white with warm copper</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="light-arctic">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#f0f4f8"></div>
+                    <div class="mini-preview-surface" style="background:#f8fafc"></div>
+                    <div class="mini-preview-text" style="background:#0f172a"></div>
+                    <div class="mini-preview-accent" style="background:#3b82f6"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Light Arctic</div>
+                    <div class="shuttle-info-desc">Cool arctic blue and frost</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="shuttle-option-rich" data-theme-id="light-sand">
+                  <div class="mini-preview">
+                    <div class="mini-preview-bg" style="background:#f8f4ef"></div>
+                    <div class="mini-preview-surface" style="background:#faf8f5"></div>
+                    <div class="mini-preview-text" style="background:#2c2416"></div>
+                    <div class="mini-preview-accent" style="background:#b87333"></div>
+                  </div>
+                  <div class="shuttle-info">
+                    <div class="shuttle-info-name">Light Sand</div>
+                    <div class="shuttle-info-desc">Warm sandstone and parchment</div>
+                  </div>
+                  <svg class="shuttle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /shuttle-duo -->
+
+        <!-- Right Column: Theme Gallery Sidebar -->
+        <div class="demo-sidebar reveal">
+          <div class="gallery-heading" data-i18n="demo.gallery.heading">Direct Theme Selection</div>
+          <div class="theme-gallery" id="theme-gallery">
+          <div class="theme-gallery-card active" data-gallery-theme="dark-copper">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#08080f"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#d4915e"></div>
+                <div class="tg-preview-surface" style="background:#101018">
+                  <div class="tg-preview-line" style="background:#ececf4;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#ececf4;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Dark Copper</div>
+            <div class="tg-category">Dark</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="dark-indigo">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#07070e"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#818cf8"></div>
+                <div class="tg-preview-surface" style="background:#0e0e1a">
+                  <div class="tg-preview-line" style="background:#e8e8f8;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#e8e8f8;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Dark Indigo</div>
+            <div class="tg-category">Dark</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="dark-emerald">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#060e0a"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#34d399"></div>
+                <div class="tg-preview-surface" style="background:#0c1610">
+                  <div class="tg-preview-line" style="background:#e6f4ec;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#e6f4ec;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Dark Emerald</div>
+            <div class="tg-category">Dark</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="dark-rose">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#0c0810"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#f472b6"></div>
+                <div class="tg-preview-surface" style="background:#140e1a">
+                  <div class="tg-preview-line" style="background:#f4ecf2;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#f4ecf2;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Midnight Rose</div>
+            <div class="tg-category">Dark</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="glass">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#0c0c14"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#d4915e"></div>
+                <div class="tg-preview-surface" style="background:rgba(255,255,255,0.06)">
+                  <div class="tg-preview-line" style="background:#f0f0f8;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#f0f0f8;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Glassmorphism</div>
+            <div class="tg-category">Special</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="light-clean">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#f4f4f8"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#b87333"></div>
+                <div class="tg-preview-surface" style="background:#ffffff">
+                  <div class="tg-preview-line" style="background:#1c1c2e;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#1c1c2e;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Light Clean</div>
+            <div class="tg-category">Light</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="light-arctic">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#f0f4f8"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#3b82f6"></div>
+                <div class="tg-preview-surface" style="background:#f8fafc">
+                  <div class="tg-preview-line" style="background:#0f172a;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#0f172a;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Light Arctic</div>
+            <div class="tg-category">Light</div>
+          </div>
+
+          <div class="theme-gallery-card" data-gallery-theme="light-sand">
+            <div class="tg-preview">
+              <div class="tg-preview-bg" style="background:#f8f4ef"></div>
+              <div class="tg-preview-content">
+                <div class="tg-preview-accent-dot" style="background:#b87333"></div>
+                <div class="tg-preview-surface" style="background:#faf8f5">
+                  <div class="tg-preview-line" style="background:#2c2416;width:80%"></div>
+                  <div class="tg-preview-line" style="background:#2c2416;width:55%;opacity:0.4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tg-name">Light Sand</div>
+            <div class="tg-category">Light</div>
+          </div>
+          </div>
+        </div><!-- /demo-sidebar -->
+
+        <!-- Sample UI Card (left column, row 2) -->
+        <div class="sample-ui reveal" id="sample-ui">
+          <div class="sample-ui-header">
+            <div class="sample-ui-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="demo.card.title">Example: Settings Panel</span>
+            </div>
+            <div class="sample-ui-status">
+              <span class="sample-ui-status-dot"></span>
+              <span data-i18n="demo.card.status">Preview</span>
+            </div>
+          </div>
+
+          <div class="sample-ui-body">
+            <div class="sample-ui-profile">
+              <div class="sample-avatar">P</div>
+              <div class="sample-user-info">
+                <h4 data-i18n="demo.card.userName">Jane Doe</h4>
+                <p data-i18n="demo.card.userRole">This could be your app's user profile</p>
+              </div>
+            </div>
+
+            <div class="sample-settings-list">
+              <div class="sample-setting">
+                <div class="sample-setting-label">
+                  <strong data-i18n="demo.card.setting1.title">E.g. Dark Mode</strong>
+                  <span data-i18n="demo.card.setting1.desc">Your toggle could go here</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked aria-label="Dark mode toggle">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="sample-setting">
+                <div class="sample-setting-label">
+                  <strong data-i18n="demo.card.setting2.title">E.g. Notifications</strong>
+                  <span data-i18n="demo.card.setting2.desc">Another setting for your app</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked aria-label="Live preview toggle">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="sample-setting">
+                <div class="sample-setting-label">
+                  <strong data-i18n="demo.card.setting3.title">E.g. Privacy</strong>
+                  <span data-i18n="demo.card.setting3.desc">Surfaces, borders, text adapt</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked aria-label="Animations toggle">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="sample-setting">
+                <div class="sample-setting-label">
+                  <strong data-i18n="demo.card.setting4.title">E.g. Sync</strong>
+                  <span data-i18n="demo.card.setting4.desc">Every element uses CSS variables</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" aria-label="Auto-save toggle">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="sample-ui-footer">
+            <div class="sample-stats">
+              <div class="sample-stat">
+                <div class="sample-stat-value">8</div>
+                <div class="sample-stat-label" data-i18n="demo.card.stat1">Themes</div>
+              </div>
+              <div class="sample-stat">
+                <div class="sample-stat-value">32</div>
+                <div class="sample-stat-label" data-i18n="demo.card.stat2">Variables</div>
+              </div>
+              <div class="sample-stat">
+                <div class="sample-stat-value">0</div>
+                <div class="sample-stat-label" data-i18n="demo.card.stat3">Dependencies</div>
+              </div>
+            </div>
+            <button class="sample-btn" data-i18n="demo.card.applyBtn">Example Button</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       FEATURES SECTION
+       ======================================================== -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="features.title">Why Pantinal?</h2>
+      <p class="section-subtitle reveal" data-i18n="features.subtitle">
+        Built for developers who want full control over theming without the bloat of heavy frameworks or preprocessors.
+      </p>
+
+      <div class="features-grid">
+        <!-- Feature 1: Theme Shuttle -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          <h3 data-i18n="features.shuttle.title">Theme Shuttle</h3>
+          <p data-i18n="features.shuttle.desc">
+            A dropdown where every option shows a live mini-preview of its colors. See the palette before you switch. No guesswork, no surprises.
+          </p>
+        </div>
+
+        <!-- Feature 2: Zero Dependencies -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 data-i18n="features.zeroDeps.title">Zero Dependencies</h3>
+          <p data-i18n="features.zeroDeps.desc">
+            Pure vanilla JavaScript and CSS. No React, no Vue, no Sass, no PostCSS. Copy one file, add one script tag, done. Under 8 KB gzipped.
+          </p>
+        </div>
+
+        <!-- Feature 3: CSS Variables -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3 data-i18n="features.cssVars.title">CSS Custom Properties</h3>
+          <p data-i18n="features.cssVars.desc">
+            Themes are pure CSS variable sets. Override any property, extend with your own, or create entirely new themes. The browser does the work.
+          </p>
+        </div>
+
+        <!-- Feature 4: i18n Built In -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="features.i18n.title">i18n Ready</h3>
+          <p data-i18n="features.i18n.desc">
+            Built-in internationalization support. Ship themes with localized labels. This very page demonstrates EN/DE switching with zero reload.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       HOW IT WORKS SECTION
+       ======================================================== -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="how.title">How It Works</h2>
+      <p class="section-subtitle reveal" data-i18n="how.subtitle">
+        Three steps. No build tools. No configuration files. Just HTML.
+      </p>
+
+      <div class="steps">
+        <!-- Step 1 -->
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <h3 data-i18n="how.step1.title">Define Your Themes</h3>
+          <p data-i18n="how.step1.desc">
+            Each theme is a set of CSS custom properties under a data-theme selector. Group colors by purpose: background, text, accent, borders.
+          </p>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">CSS</span>
+            </div>
+            <pre><code><span class="syn-tag">[data-theme=</span><span class="syn-str">"dark-copper"</span><span class="syn-tag">]</span> <span class="syn-punct">{</span>
+  <span class="syn-attr">--pn-bg</span><span class="syn-punct">:</span> <span class="syn-str">#08080f</span><span class="syn-punct">;</span>
+  <span class="syn-attr">--pn-text</span><span class="syn-punct">:</span> <span class="syn-str">#ececf4</span><span class="syn-punct">;</span>
+  <span class="syn-attr">--pn-accent</span><span class="syn-punct">:</span> <span class="syn-str">#d4915e</span><span class="syn-punct">;</span>
+  <span class="syn-comment">/* ... more variables */</span>
+<span class="syn-punct">}</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <h3 data-i18n="how.step2.title">Add the Script</h3>
+          <p data-i18n="how.step2.desc">
+            Include pantinal.js and create a container element. The Theme Shuttle renders automatically with live mini-previews for each theme.
+          </p>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">HTML</span>
+            </div>
+            <pre><code><span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-str">"pantinal.js"</span><span class="syn-tag">&gt;&lt;/script&gt;</span>
+
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"theme-editor"</span><span class="syn-tag">&gt;&lt;/div&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <h3 data-i18n="how.step3.title">Initialize</h3>
+          <p data-i18n="how.step3.desc">
+            One constructor call. Pass the container, set your default theme and locale. Pantinal reads the CSS, builds the shuttle, and connects everything.
+          </p>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">JavaScript</span>
+            </div>
+            <pre><code><span class="syn-kw">const</span> <span class="syn-const">editor</span> <span class="syn-punct">=</span> <span class="syn-kw">new</span> <span class="syn-fn">Pantinal</span><span class="syn-punct">(</span>
+  document.<span class="syn-fn">getElementById</span><span class="syn-punct">(</span><span class="syn-str">'theme-editor'</span><span class="syn-punct">),</span>
+  <span class="syn-punct">{</span>
+    <span class="syn-obj">locale</span><span class="syn-punct">:</span> <span class="syn-str">'en'</span><span class="syn-punct">,</span>
+    <span class="syn-obj">theme</span><span class="syn-punct">:</span> <span class="syn-str">'dark-copper'</span>
+  <span class="syn-punct">}</span>
+<span class="syn-punct">);</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       QUICK START SECTION
+       ======================================================== -->
+  <section id="quickstart">
+    <div class="container">
+      <h2 class="section-title reveal" data-i18n="quickstart.title">Quick Start</h2>
+      <p class="section-subtitle reveal" data-i18n="quickstart.subtitle">
+        Get Pantinal running in under 60 seconds. No npm. No build step. No configuration.
+      </p>
+
+      <div class="quickstart-wrapper">
+        <!-- Step 1: Include -->
+        <div class="quickstart-step reveal">
+          <div class="quickstart-step-label">
+            <span class="quickstart-step-num">1</span>
+            <span data-i18n="quickstart.step1.label">Include the script</span>
+          </div>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">HTML</span>
+            </div>
+            <pre><code><span class="syn-comment">&lt;!-- From CDN --&gt;</span>
+<span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-str">"https://unpkg.com/pantinal/dist/pantinal.min.js"</span><span class="syn-tag">&gt;&lt;/script&gt;</span>
+
+<span class="syn-comment">&lt;!-- Or local --&gt;</span>
+<span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-str">"pantinal.js"</span><span class="syn-tag">&gt;&lt;/script&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 2: Container -->
+        <div class="quickstart-step reveal">
+          <div class="quickstart-step-label">
+            <span class="quickstart-step-num">2</span>
+            <span data-i18n="quickstart.step2.label">Add a container</span>
+          </div>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">HTML</span>
+            </div>
+            <pre><code><span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"theme-editor"</span><span class="syn-tag">&gt;&lt;/div&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 3: Initialize -->
+        <div class="quickstart-step reveal">
+          <div class="quickstart-step-label">
+            <span class="quickstart-step-num">3</span>
+            <span data-i18n="quickstart.step3.label">Initialize Pantinal</span>
+          </div>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">JavaScript</span>
+            </div>
+            <pre><code><span class="syn-kw">const</span> <span class="syn-const">editor</span> <span class="syn-punct">=</span> <span class="syn-kw">new</span> <span class="syn-fn">Pantinal</span><span class="syn-punct">(</span>
+  document.<span class="syn-fn">getElementById</span><span class="syn-punct">(</span><span class="syn-str">'theme-editor'</span><span class="syn-punct">),</span>
+  <span class="syn-punct">{</span>
+    <span class="syn-obj">locale</span><span class="syn-punct">:</span> <span class="syn-str">'en'</span><span class="syn-punct">,</span>
+    <span class="syn-obj">theme</span><span class="syn-punct">:</span> <span class="syn-str">'dark-copper'</span><span class="syn-punct">,</span>
+    <span class="syn-obj">onChange</span><span class="syn-punct">:</span> <span class="syn-punct">(</span><span class="syn-obj">theme</span><span class="syn-punct">) =&gt;</span> <span class="syn-punct">{</span>
+      console.<span class="syn-fn">log</span><span class="syn-punct">(</span><span class="syn-str">'Theme changed:'</span><span class="syn-punct">,</span> <span class="syn-obj">theme</span><span class="syn-punct">);</span>
+    <span class="syn-punct">}</span>
+  <span class="syn-punct">}</span>
+<span class="syn-punct">);</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 4: Customize -->
+        <div class="quickstart-step reveal">
+          <div class="quickstart-step-label">
+            <span class="quickstart-step-num">4</span>
+            <span data-i18n="quickstart.step4.label">Customize (optional)</span>
+          </div>
+          <div class="code-block">
+            <div class="code-block-header">
+              <div class="code-block-dots">
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+                <span class="code-block-dot"></span>
+              </div>
+              <span class="code-block-lang">JavaScript</span>
+            </div>
+            <pre><code><span class="syn-comment">// Switch theme programmatically</span>
+<span class="syn-const">editor</span>.<span class="syn-fn">setTheme</span><span class="syn-punct">(</span><span class="syn-str">'dark-indigo'</span><span class="syn-punct">);</span>
+
+<span class="syn-comment">// Get current theme</span>
+<span class="syn-kw">const</span> <span class="syn-const">current</span> <span class="syn-punct">=</span> <span class="syn-const">editor</span>.<span class="syn-fn">getTheme</span><span class="syn-punct">();</span>
+
+<span class="syn-comment">// Register custom theme</span>
+<span class="syn-const">editor</span>.<span class="syn-fn">addTheme</span><span class="syn-punct">(</span><span class="syn-str">'my-theme'</span><span class="syn-punct">,</span> <span class="syn-punct">{</span>
+  <span class="syn-obj">label</span><span class="syn-punct">:</span> <span class="syn-str">'My Custom Theme'</span><span class="syn-punct">,</span>
+  <span class="syn-obj">vars</span><span class="syn-punct">:</span> <span class="syn-punct">{</span> <span class="syn-str">'--bg-primary'</span><span class="syn-punct">:</span> <span class="syn-str">'#111'</span> <span class="syn-punct">}</span>
+<span class="syn-punct">});</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-gradient"></div>
+
+        <div class="footer-logo">
+          <div class="logo-icon" style="width:22px;height:22px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </div>
+          Pantinal
+        </div>
+
+        <div class="footer-links">
+          <a href="#demo" data-i18n="footer.demo">Demo</a>
+          <a href="#features" data-i18n="footer.features">Features</a>
+          <a href="#quickstart" data-i18n="footer.quickstart">Quick Start</a>
+          <a href="https://github.com/stlas/pantinal" data-i18n="footer.github">GitHub</a>
+          <a href="docs/" data-i18n="footer.docs">Documentation</a>
+        </div>
+
+        <p class="footer-credit" data-i18n="footer.credit">
+          Made with care by SANDY &amp; the RASSELBANDE &middot; MIT License
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       JAVASCRIPT
+       ======================================================== -->
+
+  <!-- Attempt to load pantinal.js; fallback is inline below -->
+  <script src="src/pantinal.js" onerror="console.info('[Pantinal] src/pantinal.js not found, using inline fallback.')"></script>
+
+  <script>
+  /* ===========================================================
+     I18N SYSTEM
+     All translatable text is keyed via data-i18n attributes.
+     =========================================================== */
+  const I18N = {
+    en: {
+      // Nav
+      'nav.demo': 'Demo',
+      'nav.features': 'Features',
+      'nav.howItWorks': 'How It Works',
+      'nav.quickstart': 'Quick Start',
+
+      // Hero
+      'hero.badge': 'Open Source \u00b7 Zero Dependencies \u00b7 MIT License',
+      'hero.tagline': 'A universal CSS theme editor with a live Theme Shuttle. Switch themes visually. See every color before you commit.',
+      'hero.cta.demo': 'Try Live Demo',
+      'hero.cta.start': 'Quick Start',
+
+      // Demo
+      'demo.title': 'Live Demo',
+      'demo.subtitle': 'Use the Theme Shuttle to switch themes. Every option shows a live mini-preview of its palette. The entire page changes instantly.',
+      'demo.shuttle.label': 'Theme Shuttle',
+      'demo.gallery.heading': 'Direct Theme Selection',
+      'demo.card.title': 'Example: Settings Panel',
+      'demo.card.status': 'Preview',
+      'demo.card.userName': 'Jane Doe',
+      'demo.card.userRole': 'This could be your app\u2019s user profile',
+      'demo.card.setting1.title': 'E.g. Dark Mode',
+      'demo.card.setting1.desc': 'Your toggle could go here',
+      'demo.card.setting2.title': 'E.g. Notifications',
+      'demo.card.setting2.desc': 'Another setting for your app',
+      'demo.card.setting3.title': 'E.g. Privacy',
+      'demo.card.setting3.desc': 'Surfaces, borders, text adapt',
+      'demo.card.setting4.title': 'E.g. Sync',
+      'demo.card.setting4.desc': 'Every element uses CSS variables',
+      'demo.card.stat1': 'Themes',
+      'demo.card.stat2': 'Variables',
+      'demo.card.stat3': 'Dependencies',
+      'demo.card.applyBtn': 'Example Button',
+
+      // Features
+      'features.title': 'Why Pantinal?',
+      'features.subtitle': 'Built for developers who want full control over theming without the bloat of heavy frameworks or preprocessors.',
+      'features.shuttle.title': 'Theme Shuttle',
+      'features.shuttle.desc': 'A dropdown where every option shows a live mini-preview of its colors. See the palette before you switch. No guesswork, no surprises.',
+      'features.zeroDeps.title': 'Zero Dependencies',
+      'features.zeroDeps.desc': 'Pure vanilla JavaScript and CSS. No React, no Vue, no Sass, no PostCSS. Copy one file, add one script tag, done. Under 8 KB gzipped.',
+      'features.cssVars.title': 'CSS Custom Properties',
+      'features.cssVars.desc': 'Themes are pure CSS variable sets. Override any property, extend with your own, or create entirely new themes. The browser does the work.',
+      'features.i18n.title': 'i18n Ready',
+      'features.i18n.desc': 'Built-in internationalization support. Ship themes with localized labels. This very page demonstrates EN/DE switching with zero reload.',
+
+      // How it works
+      'how.title': 'How It Works',
+      'how.subtitle': 'Three steps. No build tools. No configuration files. Just HTML.',
+      'how.step1.title': 'Define Your Themes',
+      'how.step1.desc': 'Each theme is a set of CSS custom properties under a data-theme selector. Group colors by purpose: background, text, accent, borders.',
+      'how.step2.title': 'Add the Script',
+      'how.step2.desc': 'Include pantinal.js and create a container element. The Theme Shuttle renders automatically with live mini-previews for each theme.',
+      'how.step3.title': 'Initialize',
+      'how.step3.desc': 'One constructor call. Pass the container, set your default theme and locale. Pantinal reads the CSS, builds the shuttle, and connects everything.',
+
+      // Quickstart
+      'quickstart.title': 'Quick Start',
+      'quickstart.subtitle': 'Get Pantinal running in under 60 seconds. No npm. No build step. No configuration.',
+      'quickstart.step1.label': 'Include the script',
+      'quickstart.step2.label': 'Add a container',
+      'quickstart.step3.label': 'Initialize Pantinal',
+      'quickstart.step4.label': 'Customize (optional)',
+
+      // Footer
+      'footer.demo': 'Demo',
+      'footer.features': 'Features',
+      'footer.quickstart': 'Quick Start',
+      'footer.github': 'GitHub',
+      'footer.docs': 'Documentation',
+      'footer.credit': 'Made with care by SANDY & the RASSELBANDE \u00b7 MIT License'
+    },
+    de: {
+      // Nav
+      'nav.demo': 'Demo',
+      'nav.features': 'Features',
+      'nav.howItWorks': 'So funktioniert\u2019s',
+      'nav.quickstart': 'Schnellstart',
+
+      // Hero
+      'hero.badge': 'Open Source \u00b7 Keine Abh\u00e4ngigkeiten \u00b7 MIT-Lizenz',
+      'hero.tagline': 'Ein universeller CSS-Theme-Editor mit Live-Theme-Shuttle. Wechsle Themes visuell. Sieh jede Farbe, bevor du dich entscheidest.',
+      'hero.cta.demo': 'Live-Demo testen',
+      'hero.cta.start': 'Schnellstart',
+
+      // Demo
+      'demo.title': 'Live-Demo',
+      'demo.subtitle': 'Nutze das Theme Shuttle zum Wechseln. Jede Option zeigt eine Live-Vorschau der Farbpalette. Die gesamte Seite \u00e4ndert sich sofort.',
+      'demo.shuttle.label': 'Theme Shuttle',
+      'demo.gallery.heading': 'Direkte Theme-Auswahl',
+      'demo.card.title': 'Beispiel: Einstellungen',
+      'demo.card.status': 'Vorschau',
+      'demo.card.userName': 'Max Muster',
+      'demo.card.userRole': 'Hier k\u00f6nnte das Profil deiner App stehen',
+      'demo.card.setting1.title': 'Z.B. Dunkelmodus',
+      'demo.card.setting1.desc': 'Dein Toggle k\u00f6nnte hier stehen',
+      'demo.card.setting2.title': 'Z.B. Benachrichtigungen',
+      'demo.card.setting2.desc': 'Weitere Einstellung deiner App',
+      'demo.card.setting3.title': 'Z.B. Datenschutz',
+      'demo.card.setting3.desc': 'Fl\u00e4chen, R\u00e4nder, Text passen sich an',
+      'demo.card.setting4.title': 'Z.B. Synchronisation',
+      'demo.card.setting4.desc': 'Jedes Element nutzt CSS-Variablen',
+      'demo.card.stat1': 'Themes',
+      'demo.card.stat2': 'Variablen',
+      'demo.card.stat3': 'Abh\u00e4ngigk.',
+      'demo.card.applyBtn': 'Beispiel-Button',
+
+      // Features
+      'features.title': 'Warum Pantinal?',
+      'features.subtitle': 'Entwickelt f\u00fcr Entwickler, die volle Kontrolle \u00fcber Theming wollen \u2013 ohne den Ballast schwerer Frameworks oder Pr\u00e4prozessoren.',
+      'features.shuttle.title': 'Theme Shuttle',
+      'features.shuttle.desc': 'Ein Dropdown, in dem jede Option eine Live-Vorschau ihrer Farben zeigt. Sieh die Palette, bevor du wechselst. Kein Raten, keine \u00dcberraschungen.',
+      'features.zeroDeps.title': 'Null Abh\u00e4ngigkeiten',
+      'features.zeroDeps.desc': 'Reines Vanilla-JavaScript und CSS. Kein React, kein Vue, kein Sass. Eine Datei kopieren, ein Script-Tag einf\u00fcgen, fertig. Unter 8 KB gzipped.',
+      'features.cssVars.title': 'CSS Custom Properties',
+      'features.cssVars.desc': 'Themes sind reine CSS-Variablen-Sets. \u00dcberschreibe beliebige Werte, erweitere mit eigenen oder erstelle komplett neue Themes. Der Browser erledigt den Rest.',
+      'features.i18n.title': 'i18n-bereit',
+      'features.i18n.desc': 'Eingebaute Internationalisierung. Liefere Themes mit lokalisierten Labels aus. Diese Seite demonstriert EN/DE-Wechsel ohne Neuladen.',
+
+      // How it works
+      'how.title': 'So funktioniert\u2019s',
+      'how.subtitle': 'Drei Schritte. Keine Build-Tools. Keine Konfigurationsdateien. Nur HTML.',
+      'how.step1.title': 'Themes definieren',
+      'how.step1.desc': 'Jedes Theme ist ein Satz CSS Custom Properties unter einem data-theme-Selektor. Gruppiere Farben nach Zweck: Hintergrund, Text, Akzent, Rahmen.',
+      'how.step2.title': 'Script einbinden',
+      'how.step2.desc': 'Binde pantinal.js ein und erstelle ein Container-Element. Das Theme Shuttle rendert automatisch mit Live-Vorschauen f\u00fcr jedes Theme.',
+      'how.step3.title': 'Initialisieren',
+      'how.step3.desc': 'Ein Konstruktor-Aufruf. \u00dcbergib den Container, setze Standard-Theme und Sprache. Pantinal liest das CSS, baut das Shuttle und verbindet alles.',
+
+      // Quickstart
+      'quickstart.title': 'Schnellstart',
+      'quickstart.subtitle': 'Pantinal in unter 60 Sekunden zum Laufen bringen. Kein npm. Kein Build-Schritt. Keine Konfiguration.',
+      'quickstart.step1.label': 'Script einbinden',
+      'quickstart.step2.label': 'Container hinzuf\u00fcgen',
+      'quickstart.step3.label': 'Pantinal initialisieren',
+      'quickstart.step4.label': 'Anpassen (optional)',
+
+      // Footer
+      'footer.demo': 'Demo',
+      'footer.features': 'Features',
+      'footer.quickstart': 'Schnellstart',
+      'footer.github': 'GitHub',
+      'footer.docs': 'Dokumentation',
+      'footer.credit': 'Mit Sorgfalt erstellt von SANDY & der RASSELBANDE \u00b7 MIT-Lizenz'
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    // Update toggle buttons
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-de').classList.toggle('active', lang === 'de');
+
+    // Update all translatable elements
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+  }
+
+  /* ===========================================================
+     THEME SHUTTLE - Click handlers for pre-rendered options
+     Options are in the HTML. JS only adds interactivity.
+     =========================================================== */
+  (function() {
+    'use strict';
+
+    var themes = [
+      { id: 'dark-copper', name: 'Dark Copper', colors: ['#08080f', '#101018', '#d4915e', '#ececf4', '#161622'] },
+      { id: 'dark-indigo', name: 'Dark Indigo', colors: ['#07070e', '#0e0e1a', '#818cf8', '#e8e8f8', '#151525'] },
+      { id: 'dark-emerald', name: 'Dark Emerald', colors: ['#060e0a', '#0c1610', '#34d399', '#e6f4ec', '#121e17'] },
+      { id: 'dark-rose', name: 'Midnight Rose', colors: ['#0c0810', '#140e1a', '#f472b6', '#f4ecf2', '#1c1424'] },
+      { id: 'glass', name: 'Glassmorphism', colors: ['#0c0c14', '#1a1a28', '#d4915e', '#f0f0f8', '#222230'] },
+      { id: 'light-clean', name: 'Light Clean', colors: ['#f4f4f8', '#ffffff', '#b87333', '#1c1c2e', '#ededf3'] },
+      { id: 'light-arctic', name: 'Light Arctic', colors: ['#f0f4f8', '#f8fafc', '#3b82f6', '#0f172a', '#e8eef4'] },
+      { id: 'light-sand', name: 'Light Sand', colors: ['#f8f4ef', '#faf8f5', '#b87333', '#2c2416', '#f0ebe3'] }
+    ];
+
+    var currentTheme = 'dark-copper';
+
+    // Create preview bars HTML
+    function previewBars(colors) {
+      return colors.map(function(c) {
+        return '<div class="shuttle-preview-bar" style="background:' + c + ';"></div>';
+      }).join('');
+    }
+
+    // === Shuttle A (Compact) ===
+    var dropdownA = document.getElementById('shuttle-dropdown');
+    var currentPreviewA = document.getElementById('shuttle-current-preview');
+    var currentNameA = document.getElementById('shuttle-current-name');
+    var arrowA = document.getElementById('shuttle-arrow');
+    var currentBtnA = document.getElementById('shuttle-current');
+    var isOpenA = false;
+
+    // === Shuttle B (Preview) ===
+    var dropdownB = document.getElementById('shuttle-dropdown-b');
+    var currentNameB = document.getElementById('shuttle-current-name-b');
+    var arrowB = document.getElementById('shuttle-arrow-b');
+    var currentBtnB = document.getElementById('shuttle-current-b');
+    var isOpenB = false;
+
+    // Central theme apply - syncs ALL controls
+    function applyTheme(themeId) {
+      var theme = themes.find(function(t) { return t.id === themeId; });
+      if (!theme) return;
+      currentTheme = themeId;
+      document.documentElement.setAttribute('data-theme', themeId);
+
+      // Update Shuttle A
+      if (currentPreviewA) currentPreviewA.innerHTML = previewBars(theme.colors);
+      if (currentNameA) currentNameA.textContent = theme.name;
+      if (dropdownA) {
+        dropdownA.querySelectorAll('.shuttle-option').forEach(function(opt) {
+          var isActive = opt.getAttribute('data-theme-id') === themeId;
+          opt.classList.toggle('active', isActive);
+          opt.setAttribute('aria-selected', isActive);
+        });
+      }
+
+      // Update Shuttle B
+      if (currentNameB) currentNameB.textContent = theme.name;
+      if (currentBtnB) {
+        var preview = currentBtnB.querySelector('.mini-preview');
+        if (preview) {
+          preview.querySelector('.mini-preview-bg').style.background = theme.colors[0];
+          preview.querySelector('.mini-preview-surface').style.background = theme.colors[1];
+          preview.querySelector('.mini-preview-text').style.background = theme.colors[3];
+          preview.querySelector('.mini-preview-accent').style.background = theme.colors[2];
+        }
+      }
+      if (dropdownB) {
+        dropdownB.querySelectorAll('.shuttle-option-rich').forEach(function(opt) {
+          opt.classList.toggle('active', opt.getAttribute('data-theme-id') === themeId);
+        });
+      }
+
+      // Update Gallery
+      document.querySelectorAll('.theme-gallery-card').forEach(function(c) {
+        c.classList.toggle('active', c.getAttribute('data-gallery-theme') === themeId);
+      });
+    }
+
+    applyTheme(currentTheme);
+
+    // === Shuttle A Toggle ===
+    function toggleA() {
+      isOpenA = !isOpenA;
+      if (dropdownA) dropdownA.classList.toggle('open', isOpenA);
+      if (arrowA) arrowA.classList.toggle('open', isOpenA);
+      if (currentBtnA) currentBtnA.setAttribute('aria-expanded', isOpenA);
+      // Close B if open
+      if (isOpenA && isOpenB) { isOpenB = false; closeB(); }
+    }
+    function closeA() {
+      isOpenA = false;
+      if (dropdownA) dropdownA.classList.remove('open');
+      if (arrowA) arrowA.classList.remove('open');
+      if (currentBtnA) currentBtnA.setAttribute('aria-expanded', 'false');
+    }
+
+    if (currentBtnA) {
+      currentBtnA.addEventListener('click', toggleA);
+      currentBtnA.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleA(); }
+      });
+    }
+    if (dropdownA) {
+      dropdownA.addEventListener('click', function(e) {
+        var option = e.target.closest('.shuttle-option');
+        if (!option) return;
+        applyTheme(option.getAttribute('data-theme-id'));
+        toggleA();
+      });
+    }
+
+    // === Shuttle B Toggle ===
+    function toggleB() {
+      isOpenB = !isOpenB;
+      if (dropdownB) dropdownB.classList.toggle('open', isOpenB);
+      if (arrowB) arrowB.classList.toggle('open', isOpenB);
+      if (currentBtnB) currentBtnB.setAttribute('aria-expanded', isOpenB);
+      // Close A if open
+      if (isOpenB && isOpenA) { isOpenA = false; closeA(); }
+    }
+    function closeB() {
+      isOpenB = false;
+      if (dropdownB) dropdownB.classList.remove('open');
+      if (arrowB) arrowB.classList.remove('open');
+      if (currentBtnB) currentBtnB.setAttribute('aria-expanded', 'false');
+    }
+
+    if (currentBtnB) {
+      currentBtnB.addEventListener('click', toggleB);
+      currentBtnB.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleB(); }
+      });
+    }
+    if (dropdownB) {
+      dropdownB.addEventListener('click', function(e) {
+        var option = e.target.closest('.shuttle-option-rich');
+        if (!option) return;
+        applyTheme(option.getAttribute('data-theme-id'));
+        toggleB();
+      });
+    }
+
+    // Close on outside click
+    document.addEventListener('click', function(e) {
+      if (isOpenA && !e.target.closest('#theme-shuttle')) closeA();
+      if (isOpenB && !e.target.closest('#theme-shuttle-b')) closeB();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (isOpenA) { closeA(); if (currentBtnA) currentBtnA.focus(); }
+        if (isOpenB) { closeB(); if (currentBtnB) currentBtnB.focus(); }
+      }
+    });
+
+    // Hero palette swatches
+    document.querySelectorAll('.hero-palette-swatch').forEach(function(swatch) {
+      swatch.addEventListener('click', function() {
+        var themeId = this.getAttribute('data-theme-target');
+        if (themeId) applyTheme(themeId);
+      });
+    });
+
+    // Theme Gallery click handler
+    document.querySelectorAll('.theme-gallery-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var themeId = this.getAttribute('data-gallery-theme');
+        if (themeId) applyTheme(themeId);
+      });
+    });
+
+  })();
+
+  /* ===========================================================
+     SCROLL REVEAL
+     Simple IntersectionObserver for .reveal elements.
+     =========================================================== */
+  (function() {
+    'use strict';
+
+    if (!('IntersectionObserver' in window)) {
+      // Fallback: show everything immediately
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        el.classList.add('visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  })();
+
+  /* ===========================================================
+     SMOOTH SCROLL for anchor links
+     =========================================================== */
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        var offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 60;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+  </script>
+
+</body>
+</html>

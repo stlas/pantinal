@@ -1,0 +1,47 @@
+<svg width="600" height="180" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08080f"/>
+      <stop offset="100%" stop-color="#161622"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b87a45"/>
+      <stop offset="50%" stop-color="#d4915e"/>
+      <stop offset="100%" stop-color="#e8a86e"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4915e" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#d4915e"/>
+      <stop offset="80%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="180" rx="12" fill="url(#bg-grad)"/>
+  <rect x="0" y="130" width="600" height="2" fill="url(#accent-line)" opacity="0.4"/>
+  <!-- Color dots -->
+  <circle cx="155" cy="155" r="6" fill="#d4915e"/>
+  <circle cx="175" cy="155" r="6" fill="#818cf8"/>
+  <circle cx="195" cy="155" r="6" fill="#34d399"/>
+  <circle cx="215" cy="155" r="6" fill="#f472b6"/>
+  <circle cx="235" cy="155" r="6" fill="#3b82f6"/>
+  <!-- Shuttle mini icon -->
+  <g transform="translate(50, 35)">
+    <rect width="50" height="60" rx="6" fill="#101018" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <rect x="6" y="8" width="38" height="5" rx="2" fill="#d4915e" opacity="0.8"/>
+    <rect x="6" y="18" width="38" height="5" rx="2" fill="#818cf8" opacity="0.6"/>
+    <rect x="6" y="28" width="38" height="5" rx="2" fill="#34d399" opacity="0.6"/>
+    <rect x="6" y="38" width="38" height="5" rx="2" fill="#f472b6" opacity="0.6"/>
+    <rect x="6" y="48" width="38" height="5" rx="2" fill="#3b82f6" opacity="0.6"/>
+  </g>
+  <!-- Title -->
+  <text x="130" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" fill="url(#copper)">Pantinal</text>
+  <!-- Tagline -->
+  <text x="130" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="rgba(255,255,255,0.55)">Universal CSS Theme Editor with Live Preview</text>
+  <!-- Features -->
+  <text x="130" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="rgba(255,255,255,0.35)">8 Themes  |  Visual Editor  |  One-Click Export  |  Zero Dependencies  |  i18n Ready</text>
+  <!-- Version badge -->
+  <g transform="translate(500, 15)">
+    <rect width="70" height="22" rx="11" fill="rgba(212,145,94,0.15)"/>
+    <text x="35" y="15" font-family="monospace" font-size="11" fill="#d4915e" text-anchor="middle">v1.0.0</text>
+  </g>
+</svg>
